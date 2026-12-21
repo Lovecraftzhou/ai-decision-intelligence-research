@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国 AI 决策厂商深度调研与美国标杆借鉴报告（2026.12）</title>
+  <style>
+    :root {
+      --bg: #F9F8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F2EFE7;
+      --ink: #131820;
+      --ink-2: #374151;
+      --ink-muted: #64748B;
+      --border: #E4DFD3;
+      --border-strong: #CCC5B5;
+
+      --cn: #B83B1D;
+      --cn-dark: #7C2410;
+      --cn-soft: #FDF3EF;
+      --cn-border: #F5CBBF;
+
+      --us: #1D4ED8;
+      --us-dark: #1E3A8A;
+      --us-soft: #EFF6FF;
+      --us-border: #BFDBFE;
+
+      --jade: #0F766E;
+      --jade-soft: #F0FDFA;
+      --jade-border: #99F6E4;
+
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+
+      --slate: #334155;
+      --slate-soft: #F1F5F9;
+
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --shadow-sm: 0 1px 2px rgba(19, 24, 32, 0.04), 0 1px 1px rgba(19, 24, 32, 0.02);
+      --shadow-md: 0 10px 26px -10px rgba(19, 24, 32, 0.09), 0 2px 6px -2px rgba(19, 24, 32, 0.04);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 15.5px; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "tnum" on, "lnum" on;
+    }
+
+    /* Progress & Topbar */
+    .read-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--cn) 0%, var(--amber) 45%, var(--jade) 75%, var(--us) 100%);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(249, 248, 244, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 54px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 6px;
+      background: var(--cn); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 0.86rem; font-weight: 600; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .topbar-pct { font-size: 0.76rem; font-family: var(--mono); color: var(--ink-muted); min-width: 38px; text-align: right; }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-accent { background: var(--cn); color: #fff; border-color: var(--cn); }
+    .btn-accent:hover { background: var(--cn-dark); border-color: var(--cn-dark); color: #fff; }
+
+    /* Shell */
+    .shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 26px 24px 80px;
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky; top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .sidebar-label {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+      font-weight: 700; color: var(--ink-muted); margin: 0 0 10px 10px;
+    }
+    .toc { list-style: none; margin: 0; padding: 0; border-left: 1.5px solid var(--border); }
+    .toc a {
+      display: flex; align-items: baseline; gap: 8px;
+      padding: 7px 10px 7px 14px; margin-left: -1.5px;
+      border-left: 2px solid transparent;
+      font-size: 0.81rem; line-height: 1.42; color: var(--ink-muted);
+      text-decoration: none; transition: all 0.15s ease;
+    }
+    .toc a .num { font-family: var(--mono); font-size: 0.71rem; opacity: 0.7; flex-shrink: 0; }
+    .toc a:hover { color: var(--ink); background: rgba(242, 239, 231, 0.75); border-radius: 0 6px 6px 0; }
+    .toc a.active {
+      color: var(--ink); font-weight: 600;
+      border-left-color: var(--cn); background: var(--surface-alt); border-radius: 0 6px 6px 0;
+    }
+
+    .side-box {
+      margin-top: 18px; padding: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 0.74rem; line-height: 1.56;
+      color: var(--ink-muted); box-shadow: var(--shadow-sm);
+    }
+    .side-box h4 { margin: 0 0 8px; font-size: 0.74rem; font-weight: 700; color: var(--ink); }
+    .legend-row { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+    .legend-row:last-child { margin-bottom: 0; }
+
+    /* Badges & Tags */
+    .ev {
+      display: inline-block; font-family: var(--mono); font-size: 0.65rem; font-weight: 700;
+      padding: 1px 5px; border-radius: 4px; line-height: 1.35; vertical-align: middle; white-space: nowrap;
+    }
+    .ev-a { background: var(--jade-soft); color: var(--jade); border: 1px solid var(--jade-border); }
+    .ev-b { background: var(--us-soft); color: var(--us); border: 1px solid var(--us-border); }
+    .ev-c { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    .tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; line-height: 1.42; white-space: nowrap;
+    }
+    .tag-cn { background: var(--cn-soft); color: var(--cn-dark); border: 1px solid var(--cn-border); }
+    .tag-us { background: var(--us-soft); color: var(--us-dark); border: 1px solid var(--us-border); }
+    .tag-jade { background: var(--jade-soft); color: var(--jade); border: 1px solid var(--jade-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .tag-slate { background: var(--slate-soft); color: var(--slate); border: 1px solid #CBD5E1; }
+
+    /* Main Column */
+    .main { min-width: 0; }
+
+    /* Hero */
+    .hero {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 30px;
+    }
+    .hero-art-wrap {
+      position: relative; background: #F9F8F4; border-bottom: 1px solid var(--border);
+      max-height: 360px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-art-wrap img {
+      width: 100%; height: 350px; object-fit: cover; object-position: center 48%; display: block;
+    }
+    .hero-art-cap {
+      position: absolute; bottom: 12px; right: 16px;
+      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 3px 12px; font-size: 0.71rem; color: var(--ink-2); font-weight: 500;
+    }
+    .hero-body { padding: 32px 38px 34px; }
+    .hero-kicker {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-bottom: 12px; font-size: 0.77rem; font-weight: 600; color: var(--ink-muted);
+    }
+    .hero-kicker .pill {
+      background: var(--cn); color: #fff; padding: 2px 10px; border-radius: 999px;
+      font-size: 0.7rem; letter-spacing: 0.08em;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-size: clamp(1.82rem, 3vw, 2.58rem);
+      line-height: 1.24; margin: 0 0 12px; color: var(--ink); font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .hero-sub {
+      font-size: 0.99rem; color: var(--ink-2); max-width: 820px; margin: 0 0 20px; line-height: 1.74;
+    }
+    .hero-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    .meta-item .m-label { font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .meta-item .m-val { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+    /* KPI Strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-bottom: 40px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .kpi-card.k-jade::before { background: var(--jade); }
+    .kpi-card.k-us::before { background: var(--us); }
+    .kpi-card.k-cn::before { background: var(--cn); }
+    .kpi-card.k-danger::before { background: var(--danger); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .kpi-label { font-size: 0.75rem; font-weight: 600; color: var(--ink-muted); }
+    .kpi-num {
+      font-family: var(--serif); font-size: 1.8rem; font-weight: 700; line-height: 1.15;
+      color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 6px;
+    }
+    .kpi-desc { font-size: 0.76rem; color: var(--ink-2); line-height: 1.48; }
+
+    /* Sections */
+    section { margin-bottom: 58px; scroll-margin-top: 74px; }
+    .sec-head {
+      margin-bottom: 20px; padding-bottom: 13px; border-bottom: 2px solid var(--ink);
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .sec-kicker {
+      font-family: var(--mono); font-size: 0.73rem; font-weight: 700; color: var(--cn);
+      letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 3px;
+    }
+    h2 {
+      font-family: var(--serif); font-size: clamp(1.38rem, 2.2vw, 1.78rem);
+      font-weight: 700; line-height: 1.28; margin: 0; color: var(--ink);
+    }
+    h3 { font-size: 1.05rem; font-weight: 700; margin: 24px 0 12px; color: var(--ink); }
+    .sec-lead { font-size: 0.94rem; color: var(--ink-2); margin: -4px 0 20px; max-width: 850px; }
+
+    /* Insight Cards */
+    .insight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .insight-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 19px 21px; box-shadow: var(--shadow-sm); display: flex; gap: 14px; align-items: flex-start;
+    }
+    .insight-card.wide { grid-column: 1 / -1; background: var(--cn-soft); border-color: var(--cn-border); }
+    .insight-num {
+      font-family: var(--serif); font-size: 1.38rem; font-weight: 700; color: var(--cn);
+      line-height: 1; flex-shrink: 0; width: 26px; padding-top: 2px;
+    }
+    .insight-card h4 { margin: 0 0 5px; font-size: 0.94rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .insight-card p { margin: 0; font-size: 0.84rem; color: var(--ink-2); line-height: 1.65; }
+
+    /* Chart Cards */
+    .chart-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px 18px; margin: 20px 0; box-shadow: var(--shadow-sm);
+    }
+    .chart-head {
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .chart-title { font-size: 0.98rem; font-weight: 700; color: var(--ink); margin: 0 0 3px; }
+    .chart-sub { font-size: 0.79rem; color: var(--ink-muted); margin: 0; }
+    .chart-note {
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
+      font-size: 0.74rem; color: var(--ink-muted); line-height: 1.55;
+    }
+    .chart-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 20px 0; }
+    .chart-grid-2 .chart-card { margin: 0; }
+
+    /* Segmented Toggle */
+    .seg-toggle {
+      display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px; gap: 2px; flex-wrap: wrap;
+    }
+    .seg-toggle button {
+      appearance: none; border: none; background: transparent;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      color: var(--ink-muted); cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+    }
+    .seg-toggle button.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    /* Filter Bar & Tables */
+    .filter-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; box-shadow: var(--shadow-sm);
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-pill {
+      appearance: none; border: 1px solid var(--border-strong); background: var(--bg);
+      color: var(--ink-2); padding: 4px 11px; border-radius: 999px; font-size: 0.75rem;
+      font-weight: 500; cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+    }
+    .filter-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .filter-pill.active[data-track="PLATFORM"] { background: var(--cn); border-color: var(--cn); }
+    .filter-pill.active[data-track="OR"] { background: var(--slate); border-color: var(--slate); }
+    .filter-pill.active[data-track="VERTICAL"] { background: var(--jade); border-color: var(--jade); }
+    .filter-pill.active[data-track="BI"] { background: var(--us); border-color: var(--us); }
+    .filter-pill.active[data-track="FIN"] { background: var(--amber); border-color: var(--amber); }
+
+    .search-input {
+      flex: 1 1 200px; min-width: 170px; padding: 6px 12px;
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      font-size: 0.79rem; font-family: inherit; background: var(--bg); color: var(--ink); outline: none;
+    }
+    .search-input:focus { border-color: var(--cn); background: #fff; }
+    .result-count { font-size: 0.74rem; font-family: var(--mono); color: var(--ink-muted); margin-left: auto; }
+
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow-x: auto; box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; line-height: 1.56; }
+    thead th {
+      background: var(--surface-alt); color: var(--ink); font-weight: 700; text-align: left;
+      padding: 11px 13px; border-bottom: 1.5px solid var(--border-strong); white-space: nowrap; font-size: 0.75rem;
+    }
+    tbody td { padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink-2); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #FAF9F4; }
+    tbody td strong { color: var(--ink); }
+    tr.row-warn { background: #FEF8F8; }
+    tr.row-warn:hover { background: #FEEFEF; }
+
+    /* Delivery Traps Grid */
+    .trap-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+    .trap-box {
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .trap-box.t-danger { border-left-color: var(--danger); }
+    .trap-box h4 { margin: 0 0 6px; font-size: 0.91rem; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .trap-box p { margin: 0; font-size: 0.82rem; color: var(--ink-2); line-height: 1.62; }
+    .trap-fix {
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+      font-size: 0.78rem; color: var(--jade); font-weight: 600;
+    }
+
+    /* Case Accordions */
+    .case-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .case-list { display: flex; flex-direction: column; gap: 13px; }
+    .case-card {
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--cn);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .case-card.c-jade { border-left-color: var(--jade); }
+    .case-card.c-warn { border-left-color: var(--danger); }
+    .case-card.open { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .case-summary {
+      width: 100%; appearance: none; border: none; background: transparent; text-align: left;
+      padding: 17px 21px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      font-family: inherit;
+    }
+    .case-summary:hover { background: #FAF9F4; }
+    .case-title-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .case-title { font-family: var(--serif); font-size: 1.09rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .case-hook { font-size: 0.81rem; color: var(--ink-muted); }
+    .case-stat { display: flex; align-items: center; gap: 14px; text-align: right; flex-shrink: 0; }
+    .case-stat-num { font-family: var(--mono); font-size: 0.93rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .case-stat-sub { font-size: 0.69rem; color: var(--ink-muted); white-space: nowrap; }
+    .chevron {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--surface-alt);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.74rem;
+      color: var(--ink-2); transition: transform 0.2s ease; flex-shrink: 0;
+    }
+    .case-card.open .chevron { transform: rotate(180deg); background: var(--ink); color: #fff; }
+    .case-body { display: none; padding: 0 21px 21px; border-top: 1px solid var(--border); }
+    .case-card.open .case-body { display: block; }
+    .case-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 20px; padding-top: 15px; }
+    .case-field h5 { margin: 0 0 4px; font-size: 0.71rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+    .case-field p { margin: 0; font-size: 0.83rem; color: var(--ink-2); line-height: 1.64; }
+    .case-lesson {
+      margin-top: 14px; padding: 12px 15px; background: var(--surface-alt); border-radius: var(--radius-sm);
+      font-size: 0.83rem; color: var(--ink); border-left: 3px solid var(--jade); line-height: 1.6;
+    }
+    .case-card.c-warn .case-lesson { border-left-color: var(--danger); background: var(--danger-soft); }
+
+    /* US-to-China Transferability Cards */
+    .us-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    .us-card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--us);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .us-card.u-adapt { border-top-color: var(--amber); }
+    .us-card.u-warn { border-top-color: var(--danger); }
+    .us-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .us-card h4 { margin: 2px 0 0; font-family: var(--serif); font-size: 1.04rem; color: var(--ink); line-height: 1.32; }
+    .us-score {
+      font-family: var(--mono); font-size: 0.7rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0;
+    }
+    .s-high { background: var(--jade-soft); color: var(--jade); border: 1px solid var(--jade-border); }
+    .s-mid { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .s-low { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    .us-block { font-size: 0.8rem; line-height: 1.58; color: var(--ink-2); }
+    .us-block b { color: var(--ink); }
+    .us-tri { display: grid; grid-template-columns: 1fr; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .tri-row { padding: 8px 11px; border-radius: 7px; font-size: 0.79rem; line-height: 1.55; }
+    .tri-copy { background: var(--jade-soft); color: #115E59; border: 1px solid var(--jade-border); }
+    .tri-dont { background: var(--danger-soft); color: #991B1B; border: 1px solid var(--danger-border); }
+    .tri-adapt { background: var(--cn-soft); color: #7C2410; border: 1px solid var(--cn-border); }
+    .tri-row strong { display: inline-block; margin-right: 4px; }
+
+    /* Callout */
+    .callout {
+      background: var(--surface-alt); border-left: 4px solid var(--cn);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 15px 19px; margin: 18px 0; font-size: 0.87rem; color: var(--ink-2); line-height: 1.68;
+    }
+    .callout.c-us { border-left-color: var(--us); background: var(--us-soft); }
+    .callout.c-jade { border-left-color: var(--jade); background: var(--jade-soft); }
+
+    /* Checklist */
+    .checklist-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px; margin-top: 20px; box-shadow: var(--shadow-sm);
+    }
+    .cl-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .cl-bar-wrap { flex: 1 1 200px; max-width: 300px; display: flex; align-items: center; gap: 10px; }
+    .cl-track { flex: 1; height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .cl-fill { height: 100%; background: linear-gradient(90deg, var(--cn), var(--jade)); width: 0%; transition: width 0.25s ease; }
+    .cl-phase { font-size: 0.74rem; font-weight: 700; color: var(--cn); letter-spacing: 0.05em; margin: 14px 0 7px; text-transform: uppercase; }
+    .cl-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 7px 10px; border-radius: 6px;
+      cursor: pointer; font-size: 0.84rem; color: var(--ink-2); transition: background 0.14s ease;
+    }
+    .cl-item:hover { background: var(--surface-alt); }
+    .cl-item input { margin-top: 4px; accent-color: var(--cn); width: 15px; height: 15px; cursor: pointer; }
+    .cl-item.done { color: var(--ink-muted); text-decoration: line-through; }
+
+    /* Tooltip & SVG Hover */
+    .svg-tooltip {
+      position: fixed; pointer-events: none;
+      background: rgba(19, 24, 32, 0.95); color: #fff; font-size: 0.74rem;
+      padding: 7px 11px; border-radius: 7px; line-height: 1.48; max-width: 280px;
+      z-index: 2000; opacity: 0; transform: translate(-50%, -118%);
+      transition: opacity 0.12s ease; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .svg-tooltip.show { opacity: 1; }
+    .bar-hover { cursor: pointer; transition: opacity 0.15s ease; }
+    .bar-hover:hover { opacity: 0.82; }
+
+    footer {
+      border-top: 1px solid var(--border); padding-top: 22px; margin-top: 38px;
+      font-size: 0.79rem; color: var(--ink-muted); line-height: 1.68;
+    }
+
+    @media (max-width: 1080px) {
+      .shell { grid-template-columns: 1fr; gap: 18px; }
+      .sidebar {
+        position: static; max-height: none; padding: 12px 14px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      }
+      .toc { display: flex; flex-wrap: wrap; gap: 6px; border-left: none; }
+      .toc a { border-left: none; margin: 0; padding: 4px 10px; border-radius: 999px; background: var(--surface-alt); font-size: 0.75rem; }
+      .toc a.active { background: var(--cn); color: #fff; border-radius: 999px; }
+      .side-box { display: none; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chart-grid-2, .us-grid, .trap-4 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .hero-body { padding: 22px 20px; }
+      .kpi-grid, .insight-grid, .case-cols { grid-template-columns: 1fr; }
+      .case-summary { flex-direction: column; align-items: flex-start; }
+      .case-stat { width: 100%; justify-content: space-between; }
+    }
+    @media print {
+      .topbar, .sidebar, .read-progress, .filter-bar, .case-toolbar, .seg-toggle { display: none !important; }
+      .shell { grid-template-columns: 1fr; max-width: 100%; padding: 0; }
+      .case-body { display: block !important; }
+      .case-card, .chart-card, .hero, .kpi-card, .us-card { break-inside: avoid; box-shadow: none; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-mark">中</span>
+      <div class="topbar-title">中国 AI 决策厂商深度调研与美国标杆借鉴报告（2026.12）</div>
+    </div>
+    <div class="topbar-actions">
+      <span class="topbar-pct" id="readPct">0%</span>
+      <a href="AI决策分析中美调研报告.html" class="btn-ghost" title="打开中美全景对比总报告">总报告</a>
+      <a href="#sec-6" class="btn-ghost btn-accent">美国成果借鉴</a>
+      <button type="button" class="btn-ghost" onclick="window.print()">导出 PDF</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="目录导航">
+      <p class="sidebar-label">深度报告目录</p>
+      <ul class="toc" id="tocList">
+        <li><a href="#sec-1" class="active"><span class="num">01</span>核心结论：中国厂商 K 型分化</a></li>
+        <li><a href="#sec-2"><span class="num">02</span>中国上市决策 AI 财务大体检</a></li>
+        <li><a href="#sec-3"><span class="num">03</span>中国 7 大赛道 30+ 厂商全景库</a></li>
+        <li><a href="#sec-4"><span class="num">04</span>商业模式、交付成本与生死线</a></li>
+        <li><a href="#sec-5"><span class="num">05</span>中国 8 大代表厂商深度解剖</a></li>
+        <li><a href="#sec-6"><span class="num">06</span>美国成果中国化参考与借鉴</a></li>
+        <li><a href="#sec-7"><span class="num">07</span>中美融合创业配方与防踩坑清单</a></li>
+        <li><a href="#sec-8"><span class="num">08</span>口径说明与证据分级</a></li>
+      </ul>
+
+      <div class="side-box">
+        <h4>证据分级说明</h4>
+        <div class="legend-row"><span class="ev ev-a">A</span><span>上市公司财报、交易所公告、监管原文</span></div>
+        <div class="legend-row"><span class="ev ev-b">B</span><span>权威分析报告、主流科技媒体、投融资披露</span></div>
+        <div class="legend-row"><span class="ev ev-c">C</span><span>厂商自述案例指标或行业估算（立项前须复核）</span></div>
+      </div>
+
+      <div class="side-box">
+        <h4>联动文件</h4>
+        <div>本报告聚焦<strong>中国 7 大细分赛道深挖 + 美国标杆迁移指南</strong>；宏观双边对比与法规对照请参见同目录 <a href="AI决策分析中美调研报告.html" style="color:var(--cn);font-weight:600">中美全景报告</a>。</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- HERO COVER -->
+      <article class="hero">
+        <div class="hero-art-wrap">
+          <img src="assets/china_ai_decision_cover.jpg" alt="中国 AI 决策分析六大产业域等轴测概念插画：制造、新能源、金融风控、数据图谱、物流供应链与合规治理汇流至决策中枢" />
+          <div class="hero-art-cap">六大产业决策域 · 制造 / 能源 / 金融 / 数据 / 供应链 / 治理</div>
+        </div>
+        <div class="hero-body">
+          <div class="hero-kicker">
+            <span class="pill">CHINA DEEP-DIVE + US PLAYBOOK</span>
+            <span>调研基准日：2026 年 12 月 21 日</span>
+            <span>·</span>
+            <span>覆盖 30+ 中国核心厂商 &amp; 8 大美国标杆范式</span>
+          </div>
+          <h1>中国 AI 决策厂商深度调研与美国成果借鉴报告</h1>
+          <p class="hero-sub">
+            2025–2026 年，中国企业级 AI 决策市场完成了一场剧烈的“商业成人礼”：一边是<strong>国能日新、黑湖科技、多点数智、滴普科技、创新奇智、第四范式</strong>相继交出扭亏或高盈利答卷，另一边是<strong>澜码科技</strong>等纯通用 Agent 中间层资金链断裂、<strong>百融云创</strong>因助贷新规半年净利腰斩。本报告深挖中国 7 大细分赛道真实账本与交付生死线，并逐项拆解<strong>哪些美国标杆成果可直接抄作业、哪些必须本土改良</strong>。
+          </p>
+          <div class="hero-meta-grid">
+            <div class="meta-item"><div class="m-label">中国财务样本</div><div class="m-val">9 家上市/准上市实证账本</div></div>
+            <div class="meta-item"><div class="m-label">中国细分赛道</div><div class="m-val">7 大赛道 · 30+ 独立及巨头厂商</div></div>
+            <div class="meta-item"><div class="m-label">美国借鉴矩阵</div><div class="m-val">8 大标杆 · Copy / Don't / Adapt</div></div>
+            <div class="meta-item"><div class="m-label">交付目标</div><div class="m-val">创业赛道选型与中美融合 MVP 配方</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- HERO KPI STRIP -->
+      <div class="kpi-grid">
+        <div class="kpi-card k-jade">
+          <div class="kpi-top"><span class="kpi-label">垂直决策盈利天花板</span><span class="ev ev-a">A</span></div>
+          <div class="kpi-num">18.1%</div>
+          <div class="kpi-desc"><strong>国能日新</strong> 2025 营收 7.17 亿、归母净利 1.30 亿（+39.2%），功率预测续费率 <strong>&gt;95%</strong></div>
+        </div>
+        <div class="kpi-card k-us">
+          <div class="kpi-top"><span class="kpi-label">软件化毛利爬升样本</span><span class="ev ev-a">A</span></div>
+          <div class="kpi-num">56.5%</div>
+          <div class="kpi-desc"><strong>滴普科技（1384.HK）</strong>26H1 毛利率（2022 为 29.4%）；Deepexi OS +209%，26Q2 单季盈利 ~3,000 万</div>
+        </div>
+        <div class="kpi-card k-cn">
+          <div class="kpi-top"><span class="kpi-label">零售 OS 利润弹性</span><span class="ev ev-a">A</span></div>
+          <div class="kpi-num">+582.6%</div>
+          <div class="kpi-desc"><strong>多点数智（02586.HK）</strong>2025 经调整净利 2.0 亿，NDR 112%，26H1 GenAI 独立创收 3,680 万</div>
+        </div>
+        <div class="kpi-card k-danger">
+          <div class="kpi-top"><span class="kpi-label">纯中间层出清警示</span><span class="ev ev-b">B</span></div>
+          <div class="kpi-num">资金断裂</div>
+          <div class="kpi-desc"><strong>澜码科技</strong>（IDG 背书明星通用 Agent）2024 下半年–2025 初裁员欠薪，与美 Zenlytic 互为镜像</div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: KEY CONCLUSIONS -->
+      <section id="sec-1">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Section 01</span>
+            <h2>核心结论：中国 AI 决策厂商的“K 型分化”真相</h2>
+          </div>
+          <span class="tag tag-cn">中国市场底层逻辑</span>
+        </div>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <div class="insight-num">1</div>
+            <div>
+              <h4>毛利率把中国决策 AI 劈成两个世界：硬件集成（35%） vs 纯软垂直（55%+）</h4>
+              <p>同样是上市头部，绑定算力硬件集成的<strong>第四范式（34.8%）</strong>与重现场交付的<strong>创新奇智（35.4%）</strong>走的是规模摊薄路线；而聚焦软件底座与行业系统的<strong>滴普科技（56.5%）、明略科技（51.3%–55.4%）、国能日新（净利率 18.1%）</strong>展现出完全不同的利润弹性 <span class="ev ev-a">A</span>。</p>
+            </div>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-num">2</div>
+            <div>
+              <h4>2025–2026 是“扭亏分水岭”，真正跑出来的只有三种打法</h4>
+              <p>① <strong>极度垂直+高续费刚需</strong>（国能日新电力预测与交易、黑湖小工单→报价 Agent）；② <strong>存量操作系统叠加 AI 增购</strong>（多点数智零售 OS、帆软 FineChatBI）；③ <strong>大客户规模杠杆</strong>（第四范式、创新奇智 26H1 首次半年度经调整转正）。</p>
+            </div>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-num">3</div>
+            <div>
+              <h4>“纯通用 Agent 中间层”在中国死得比美国更快</h4>
+              <p><strong>澜码科技</strong>从 IDG 背书的明星公司到 2025 初裁员欠薪求并购 <span class="ev ev-b">B</span>，彻底验证：在国产开源模型推理价格打到“个位数/百万 Token”、云厂与钉钉/企微免费内嵌 Agent 的中国市场，没有行业 Know-How 与存量付费客群的纯中间层零存活率。</p>
+            </div>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-num">4</div>
+            <div>
+              <h4>固定包年合同遇到“Token 负毛利陷阱”，商业模式转向 RaaS</h4>
+              <p>多步推理 Agent 的 Token 消耗呈指数放大，若仍按传统软件一口价买断，客户越爱用厂商越亏钱 <span class="ev ev-b">B</span>。2026 年领先厂商普遍采用<strong>大小模型路由 + 垂直毛利红线（≥60%）+ RaaS（按结果/单量付费）</strong>重构定价。</p>
+            </div>
+          </div>
+
+          <div class="insight-card wide">
+            <div class="insight-num">5</div>
+            <div>
+              <h4>第二增长曲线已定型：“信创国产替代”吃境内稳盘，“随链出海”拿海外高毛利</h4>
+              <p>境内央国企与金融机构全面推进求解器（<strong>杉数 COPT / 达摩院 MindOpt / 华为 OptVerse</strong>）与 EPM 预算软件（<strong>先胜业财 / 元年 ArkCube</strong> 替代 Oracle Hyperion）国产替代；同时，面临境内监管或内卷的厂商加速出海——<strong>同盾科技（TrustDecision）</strong>已服务东南亚 300+ 海外客户 <span class="ev ev-b">B</span>，<strong>格创东智</strong>与<strong>美云智数</strong>正随中国智造龙头把 APS/MES 决策方案复制到东南亚、中东与欧洲。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LISTED FINANCIAL DASHBOARD -->
+      <section id="sec-2">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Section 02</span>
+            <h2>中国上市 AI 决策厂商财务全景大体检</h2>
+          </div>
+          <span class="tag tag-jade">全量经审计 / 公告口径 [A]</span>
+        </div>
+        <p class="sec-lead">
+          PPT 和融资新闻会美化叙事，但交易所财报不会说谎。以下汇总 <strong>9 家中国核心上市 AI 决策相关公司</strong>的 2025 全年及 2026 中期真实账本，点击按钮可切换“营收规模 / 毛利率 / 盈利实况”三重视角。
+        </p>
+
+        <!-- Interactive Main Financial Comparison Chart -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title" style="margin:0" id="finChartTitle">中国 9 家上市 AI 决策厂商：2025 全年营收规模对比（亿元）</h3>
+              <p class="chart-sub" id="finChartSub">按营收规模排序，颜色区分赛道属性（悬停柱条查看 2026 最新进展与细分说明）</p>
+            </div>
+            <div class="seg-toggle" id="finToggle">
+              <button type="button" data-mode="rev" class="active">2025 营收规模</button>
+              <button type="button" data-mode="gm">毛利率对比 (%)</button>
+              <button type="button" data-mode="profit">盈利/亏损实况</button>
+            </div>
+          </div>
+          <div id="chinaListedChart"></div>
+          <div class="chart-note" id="finChartNote">
+            数据说明：百融云创 2025 营收按主流报道中间值约 30.8 亿作参考标尺（不同财经口径在 29.2–32.5 亿元间）；国能日新、星环科技为 A 股归母净利润口径，港股公司（第四范式、多点数智、创新奇智、明略科技、晶泰科技、滴普科技）在盈利视图优先展示经调整净利润（Non-IFRS）以剔除优先股公允价值变动干扰。
+          </div>
+        </div>
+
+        <!-- Dual Deep-Dive Financial Charts: Deepexi vs Mininglamp -->
+        <div class="chart-grid-2">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title" style="margin:0">滴普科技（1384.HK）：软件化拉升毛利曲线 <span class="ev ev-a">A</span></h3>
+                <p class="chart-sub">2022–2026H1 营收（亿元）与毛利率（%）同步爬坡</p>
+              </div>
+              <span class="tag tag-us">18C 上市样本</span>
+            </div>
+            <div id="deepexiChart"></div>
+            <p class="chart-note">与第四范式“规模做大但毛利率从 42.7% 滑至 34.8%”形成鲜明对照：滴普通过 Deepexi OS（26H1 收入 2.26 亿、+209%、占比 79.6%）将毛利率从 29.4% 一路抬升至 56.5%，并在 2026 Q2 单季实现约 3,000 万元盈利。</p>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3 class="chart-title" style="margin:0">明略科技（02718.HK）：2026H1 业务结构裂变 <span class="ev ev-a">A</span></h3>
+                <p class="chart-sub">总营收 7.60 亿元（+18%）｜Agentic 服务飙升 600%+ 但短期研发承压</p>
+              </div>
+              <span class="tag tag-cn">Agentic 转型</span>
+            </div>
+            <div id="mininglampChart"></div>
+            <p class="chart-note">2026H1 智能体化服务收入约 1.69–1.71 亿元（占 22.5%），其中 <strong>68% 为新客</strong>；但受大模型与 DeepMiner 研发加码影响，毛利率由 2025 年 55.4% 回落至 51.34%，经调整净利由 +4,204 万转为 -5,930 万——呈现典型转型阵痛。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 7-TRACK CHINA VENDOR DATABASE -->
+      <section id="sec-3">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Section 03</span>
+            <h2>中国 AI 决策厂商 7 大细分赛道全景库（30+ 玩家）</h2>
+          </div>
+          <span class="tag tag-cn">支持赛道 / 关键词实时筛选</span>
+        </div>
+        <p class="sec-lead">
+          将中国 AI 决策生态拆解为 <strong>7 条泾渭分明的细分赛道</strong>，逐一核验核心产品、商业收费特征、最新业绩与核心脆弱点。点击赛道标签或输入关键词（如 <code>求解器</code>、<code>出海</code>、<code>盈利</code>、<code>DeepSeek</code>、<code>反例</code>）即可秒级过滤。
+        </p>
+
+        <div class="filter-bar" role="search">
+          <div class="filter-group" id="trackFilters">
+            <button type="button" class="filter-pill active" data-track="ALL">全部赛道</button>
+            <button type="button" class="filter-pill" data-track="PLATFORM">1. 综合平台底座</button>
+            <button type="button" class="filter-pill" data-track="OR">2. 求解器与运筹 APS</button>
+            <button type="button" class="filter-pill" data-track="VERTICAL">3. 工业/能源/AI4S</button>
+            <button type="button" class="filter-pill" data-track="BI">4. BI 与 Data Agent</button>
+            <button type="button" class="filter-pill" data-track="FIN">5. 金融风控与出海</button>
+            <button type="button" class="filter-pill" data-track="RETAIL">6. 零售/营销/业财 EPM</button>
+            <button type="button" class="filter-pill" data-track="RPA">7. RPA→Agent 执行</button>
+          </div>
+          <input type="search" id="cnSearch" class="search-input" placeholder="搜索厂商、代码、技术或场景（如 电力 / CAD / 欠薪 / 企微）" />
+          <span class="result-count" id="cnCount">显示 32 / 32 组</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:110px">细分赛道</th>
+                <th style="width:168px">厂商与资本状态</th>
+                <th>核心产品与技术路线</th>
+                <th style="width:180px">商业模式 / 定价特征</th>
+                <th style="width:225px">2025–2026 关键验证指标</th>
+                <th style="width:180px">核心短板 / 风险点</th>
+                <th style="width:52px">证据</th>
+              </tr>
+            </thead>
+            <tbody id="cnVendorTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ECONOMICS & SURVIVAL LINE -->
+      <section id="sec-4">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Section 04</span>
+            <h2>中国厂商商业模式、交付成本与“生死线”解剖</h2>
+          </div>
+          <span class="tag tag-amber">项目经理 &amp; 创业者必读</span>
+        </div>
+        <p class="sec-lead">
+          同样的 AI 技术，在中国和美国跑出的财务模型截然不同。下面拆解中国 ToB AI 决策赛道的 <strong>5 种主流商业经济学模型</strong>，以及 2025–2026 年吞噬了最多创业公司的 4 个商业陷阱。
+        </p>
+
+        <!-- 5 Business Models Comparison SVG Matrix -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title" style="margin:0">中国 AI 决策 5 大商业模式核心指标画像（基于 2025–2026 行业复盘）</h3>
+              <p class="chart-sub">横向对比毛利率区间、交付周期、年续费率与初创团队适配度 <span class="ev ev-a">A</span><span class="ev ev-b">B</span></p>
+            </div>
+            <span class="tag tag-jade">Unit Economics 蓝图</span>
+          </div>
+          <div class="table-wrap" style="border:none;box-shadow:none">
+            <table>
+              <thead>
+                <tr>
+                  <th>商业模式</th>
+                  <th>代表中国厂商</th>
+                  <th>典型毛利率</th>
+                  <th>实施交付周期</th>
+                  <th>客户续费/复购特征</th>
+                  <th>对 10–30 人初创团队适配度</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>① 央国企私有化软硬一体平台</strong></td>
+                  <td>第四范式、创新奇智</td>
+                  <td><span class="tag tag-amber">34%–36%</span></td>
+                  <td>3–12 个月（重驻场）</td>
+                  <td>标杆客单千万级，NDER &gt;110%</td>
+                  <td><span class="tag tag-danger">极低</span> 需巨额垫资与顶级政企关系</td>
+                </tr>
+                <tr>
+                  <td><strong>② 底层硬科技求解器 / 信创替代</strong></td>
+                  <td>杉数科技、元年、先胜业财</td>
+                  <td><span class="tag tag-us">55%–75%</span></td>
+                  <td>2–6 个月（咨询+授权）</td>
+                  <td>替换成本极高，国资粘性强</td>
+                  <td><span class="tag tag-amber">低-中</span> 需顶尖学术/行业团队背书</td>
+                </tr>
+                <tr>
+                  <td><strong>③ 垂直刚需低价 SaaS → Agent 增购</strong></td>
+                  <td>黑湖科技、国能日新、影刀 RPA</td>
+                  <td><span class="tag tag-jade">60%–80%+</span></td>
+                  <td>数天–2 周（线上轻交付）</td>
+                  <td>年续费率 <strong>85%–95%+</strong>，现金流极优</td>
+                  <td><span class="tag tag-jade">极高 ★</span> 中国创业者最稳健盈利公式</td>
+                </tr>
+                <tr>
+                  <td><strong>④ 存量 BI / 零售 OS 加挂 AI 模块</strong></td>
+                  <td>多点数智、帆软、观远、神策</td>
+                  <td><span class="tag tag-us">38%–65%</span></td>
+                  <td>数周–3 个月</td>
+                  <td>依托存量底座交叉销售，NDR 112%</td>
+                  <td><span class="tag tag-amber">中</span> 初创无存量盘，宜做插件寄生</td>
+                </tr>
+                <tr>
+                  <td><strong>⑤ RaaS（按业务结果/减损分成）</strong></td>
+                  <td>神策探索、AI 客服/风控/采购新锐</td>
+                  <td><span class="tag tag-jade">60%+ (健康线)</span></td>
+                  <td>2–6 周（先影子后分成）</td>
+                  <td>直挂利润表，客户零前置风险</td>
+                  <td><span class="tag tag-jade">高 ★</span> 破解中国老板不爱买软件死结</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 Real China Commercial Traps -->
+        <div class="trap-4">
+          <div class="trap-box t-danger">
+            <h4><span>陷阱 1｜无限免费 PoC 与私有化驻场黑洞</span><span class="ev ev-b">B</span></h4>
+            <p>早期金融/制造私有化项目因接口杂乱、知识库质量差，单项目驻场实施动辄数百万元、周期 6–12 个月；客户借 PoC 白嫖方案却迟迟不签正式合同，活活拖死现金流。</p>
+            <div class="trap-fix">破局方案（2026 验证）：标准化 Agent Runtime + 技能模块（Skill）把交付压到数周内；PoC 必须收小额验证费或签“达标自动转正式单”条款。</div>
+          </div>
+
+          <div class="trap-box t-danger">
+            <h4><span>陷阱 2｜多步 Agent 的“Token 负毛利诅咒”</span><span class="ev ev-b">B</span></h4>
+            <p>复杂决策 Agent 涉及长上下文、反复反思（ReAct）与多轮调用，若签“一口价包年不限量”，重度使用客户的算力成本会直接击穿软件收入，导致用得越多亏得越多。</p>
+            <div class="trap-fix">破局方案：坚持垂直毛利 ≥60% 健康线；采用“小模型处理高频常规 + 大模型仅在异常/复杂节点介入”混合路由，并按决策单量/Token 梯度封顶。</div>
+          </div>
+
+          <div class="trap-box">
+            <h4><span>陷阱 3｜绕过“治数”直接“建智”的幻觉放大</span><span class="ev ev-b">B</span></h4>
+            <p>IDC 2026 指出，制约 AI 进入中国企业核心决策的已非模型智商，而是底层数据口径打架、权限混乱。底数不清就上 Agent，只会更快、更自信地输出错误结论。</p>
+            <div class="trap-fix">破局方案：不接手全公司数仓改造，只用极简前置采集/表格（如小工单、WPS 插件）锁死单一决策场景那 5–10 个核心字段与业务口径。</div>
+          </div>
+
+          <div class="trap-box">
+            <h4><span>陷阱 4｜金融/灰区抽成的监管“一夜清零”</span><span class="ev ev-a">A</span></h4>
+            <p>2025 年助贷“9 号文”让百融云创半年间从净赚 2 亿滑向单边亏超 1.2 亿；2026 年 6 月金发〔2026〕8 号文更明令高风险金融 AI 须真实解释、人工干预与紧急退出。</p>
+            <div class="trap-fix">破局方案：远离灰区息差与助贷兜底分成，坚决做“透明白盒 + 可审计 + 带熔断开关”的合规工具，或将风控引擎合规出海（同盾东南亚路径）。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: 8 CHINA DEEP-DIVE CASES -->
+      <section id="sec-5">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Section 05</span>
+            <h2>中国 8 大代表性厂商深度解剖</h2>
+          </div>
+          <span class="tag tag-cn">覆盖盈利样板、出海样本与死亡反例</span>
+        </div>
+
+        <div class="case-toolbar">
+          <div class="filter-group" id="cnCaseFilters">
+            <button type="button" class="filter-pill active" data-cc="ALL">全部解剖（8）</button>
+            <button type="button" class="filter-pill" data-cc="PROFIT">高盈利 / 扭亏标杆（5）</button>
+            <button type="button" class="filter-pill" data-cc="HARD">硬科技 / 出海样本（2）</button>
+            <button type="button" class="filter-pill" data-cc="WARN">出清死亡反例（1）</button>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn-ghost" id="cnExpandAll">全部展开</button>
+            <button type="button" class="btn-ghost" id="cnCollapseAll">全部收起</button>
+          </div>
+        </div>
+
+        <div class="case-list" id="cnCaseList"></div>
+      </section>
+
+      <!-- SECTION 6: US BENCHMARK TRANSFERABILITY PLAYBOOK -->
+      <section id="sec-6">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Section 06 · 核心专题</span>
+            <h2>美国相关企业成果的中国化参考与借鉴指南</h2>
+          </div>
+          <span class="tag tag-us">8 大美国标杆 · Copy / Don't / Adapt</span>
+        </div>
+        <p class="sec-lead">
+          美国市场在 AI 决策软件的<strong>产品定义、定价权、控制平面架构与 GTM 创新</strong>上领先中国约 1–2 个身位，但中美土壤（人工成本、数据就绪度、合规红线、并购环境）差异巨大。<strong>直接照搬必死，提取底层机制+本土改良则胜率极高。</strong>
+        </p>
+
+        <!-- Transferability Scoring Chart SVG -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title" style="margin:0">美国 8 大 AI 决策成果：中国化可迁移性双维评估矩阵</h3>
+              <p class="chart-sub">X 轴：技术与产品机制可复制度｜Y 轴：本土改良后在中国的商业化胜率（悬停气泡查看实操结论）</p>
+            </div>
+            <span class="tag tag-jade">战略借鉴坐标</span>
+          </div>
+          <svg viewBox="0 0 880 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美国成果中国化可迁移性评估矩阵" style="width:100%;height:auto;display:block">
+            <rect x="74" y="20" width="380" height="145" fill="#FFFBEB" opacity="0.6"/>
+            <rect x="454" y="20" width="400" height="145" fill="#F0FDFA" opacity="0.95"/>
+            <rect x="74" y="165" width="380" height="142" fill="#FEF2F2" opacity="0.65"/>
+            <rect x="454" y="165" width="400" height="142" fill="#F1F5F9" opacity="0.65"/>
+
+            <line x1="74" y1="307" x2="854" y2="307" stroke="#131820" stroke-width="1.6"/>
+            <line x1="74" y1="20" x2="74" y2="307" stroke="#131820" stroke-width="1.6"/>
+            <line x1="454" y1="20" x2="454" y2="307" stroke="#94A3B8" stroke-dasharray="5 5"/>
+            <line x1="74" y1="165" x2="854" y2="165" stroke="#94A3B8" stroke-dasharray="5 5"/>
+
+            <text x="88" y="42" font-size="10.8" font-weight="700" fill="#B45309">高价值但门槛极高（需深度积累）</text>
+            <text x="468" y="42" font-size="10.8" font-weight="700" fill="#0F766E">★ 优先抄作业区（机制成熟 + 本土改良胜率高）</text>
+            <text x="88" y="294" font-size="10.8" font-weight="700" fill="#B91C1C">✕ 避坑警示区（美国已证伪或依赖美式并购退出）</text>
+            <text x="468" y="294" font-size="10.8" font-weight="700" fill="#475569">有条件参考区（需切换付费主体或寄生生态）</text>
+
+            <text x="464" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#131820">技术/产品机制对中小团队的可复制度（低 → 高）→</text>
+            <text x="24" y="164" transform="rotate(-90 24 164)" text-anchor="middle" font-size="11.5" font-weight="700" fill="#131820">本土改良后在中国的商业化胜率（低 → 高）→</text>
+
+            <!-- Bubbles -->
+            <g class="bar-hover" data-tip="Pactum（长尾自主谈判）★最高优先级借鉴：直切零基线增量分成（RaaS），完美化解中国老板不愿买软件痛点！可切外贸/制造询价、干线议价、账期与逾期回款。">
+              <circle cx="765" cy="72" r="30" fill="#0F766E" fill-opacity="0.22" stroke="#0F766E" stroke-width="2.2"/>
+              <text x="765" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115E59">Pactum 自主谈判</text>
+              <text x="765" y="83" text-anchor="middle" font-size="8.8" fill="#0F766E">RaaS 分成 ★必学</text>
+            </g>
+
+            <g class="bar-hover" data-tip="Aleph（寄生 Excel/Sheets 的 FP&A）★极高优先级：不强迫客户换习惯！中国版应寄生在 WPS / 企微 / 钉钉 / 飞书多维表格中做经营测算与异常归因。">
+              <circle cx="672" cy="116" r="27" fill="#1D4ED8" fill-opacity="0.2" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="672" y="112" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E3A8A">Aleph 寄生表格</text>
+              <text x="672" y="126" text-anchor="middle" font-size="8.6" fill="#1D4ED8">WPS / 企微版</text>
+            </g>
+
+            <g class="bar-hover" data-tip="Taktile（低代码风控控制平面 + Shadow Mode）：极佳契合中国金发〔2026〕8号文对可解释、人工干预与熔断的硬要求；切忌触碰助贷抽成。">
+              <circle cx="562" cy="84" r="27" fill="#0F766E" fill-opacity="0.18" stroke="#0F766E" stroke-width="2"/>
+              <text x="562" y="80" text-anchor="middle" font-size="10.2" font-weight="700" fill="#115E59">Taktile 控制平面</text>
+              <text x="562" y="94" text-anchor="middle" font-size="8.6" fill="#0F766E">影子回测 + 审计</text>
+            </g>
+
+            <g class="bar-hover" data-tip="Palantir（Ontology + 1–5 天 Bootcamp）：别抄千万级大平台，只抄“迷你垂直本体（15对象）”与“3天带真数据出原型”的 GTM！">
+              <circle cx="348" cy="76" r="27" fill="#B83B1D" fill-opacity="0.18" stroke="#B83B1D" stroke-width="2"/>
+              <text x="348" y="72" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7C2410">Palantir 本体/集训</text>
+              <text x="348" y="86" text-anchor="middle" font-size="8.6" fill="#B83B1D">拆解后极香</text>
+            </g>
+
+            <g class="bar-hover" data-tip="Rogo（$3.75B 投行垂直 Agent）：国内券商 IT 预算远低于华尔街，需横向换赛道——切招投标评审、大宗合同风控、商保核保、产业战投尽调。">
+              <circle cx="545" cy="198" r="26" fill="#1D4ED8" fill-opacity="0.15" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="545" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">Rogo 垂直文档</text>
+              <text x="545" y="208" text-anchor="middle" font-size="8.5" fill="#1D4ED8">需换预算池</text>
+            </g>
+
+            <g class="bar-hover" data-tip="Optimal Dynamics（ADP 随机优化）：冷链/干线/能源交易高价值，可复用国产 COPT/开源求解器，但国内需先配轻量调度工具解决数据缺失。">
+              <circle cx="242" cy="122" r="24" fill="#B45309" fill-opacity="0.18" stroke="#B45309" stroke-width="1.8"/>
+              <text x="242" y="118" text-anchor="middle" font-size="9.6" font-weight="700" fill="#92400E">Optimal Dynamics</text>
+              <text x="242" y="132" text-anchor="middle" font-size="8.3" fill="#B45309">高维随机优化</text>
+            </g>
+
+            <g class="bar-hover" data-tip="UiPath×Peak &amp; FICO×Nextmv（决策+执行/DecisionOps 被收购）：中国缺乏美式高溢价并购市场，不要单独做纯开发者工具，应直接打包行业闭环方案。">
+              <circle cx="676" cy="232" r="24" fill="#475569" fill-opacity="0.18" stroke="#475569" stroke-width="1.6"/>
+              <text x="676" y="228" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">Peak / Nextmv</text>
+              <text x="676" y="242" text-anchor="middle" font-size="8.3" fill="#475569">并购终局警示</text>
+            </g>
+
+            <g class="bar-hover" data-tip="反面警示：Zenlytic（$5M 卖身）+ Zillow Offers（亏$5–9亿）+ Wendy's（涨价公关危机）。通用薄层 BI 与无熔断高杠杆决策绝不能碰。">
+              <circle cx="230" cy="236" r="25" fill="#EF4444" fill-opacity="0.2" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4 2"/>
+              <text x="230" y="232" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7F1D1D">Zenlytic / Zillow</text>
+              <text x="230" y="246" text-anchor="middle" font-size="8.3" fill="#B91C1C">中美共通死穴</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Filterable 8 US-to-China Cards -->
+        <div class="filter-bar" style="margin-bottom:14px">
+          <div class="filter-group" id="usFilters">
+            <button type="button" class="filter-pill active" data-us="ALL">全部 8 项美国标杆成果</button>
+            <button type="button" class="filter-pill" data-us="HIGH">优先抄作业（高迁移性 · 4）</button>
+            <button type="button" class="filter-pill" data-us="MID">需深度本土改良（2）</button>
+            <button type="button" class="filter-pill" data-us="WARN">终局与避坑警示（2）</button>
+          </div>
+        </div>
+
+        <div class="us-grid" id="usGrid"></div>
+      </section>
+
+      <!-- SECTION 7: HYBRID PLAYBOOK & PM CHECKLIST -->
+      <section id="sec-7">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Section 07</span>
+            <h2>中美融合创业配方与项目经理防踩坑自检</h2>
+          </div>
+          <span class="tag tag-jade">10 人团队低成本装配蓝图</span>
+        </div>
+
+        <!-- Lean China-US Hybrid Stack SVG -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title" style="margin:0">10 人级中国创业团队“低成本融合决策栈”装配图</h3>
+              <p class="chart-sub">整合美国顶尖产品范式（迷你本体 + Shadow Mode + 寄生表格）与中国底层红利（国产开源低价模型 + 企微/WPS + 求解器）</p>
+            </div>
+            <span class="tag tag-cn">MVP 架构参考</span>
+          </div>
+          <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中美融合低成本 MVP 技术栈装配图" style="width:100%;height:auto;display:block">
+            <!-- Step 1 -->
+            <rect x="14" y="34" width="160" height="148" rx="12" fill="#FDF3EF" stroke="#F5CBBF" stroke-width="1.4"/>
+            <text x="94" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7C2410">① 零摩擦入口（学 Aleph/黑湖）</text>
+            <text x="94" y="84" text-anchor="middle" font-size="9.5" fill="#374151">寄生企微 / 钉钉 / WPS</text>
+            <text x="94" y="102" text-anchor="middle" font-size="9.5" fill="#374151">或扫码轻量小程序</text>
+            <rect x="28" y="122" width="132" height="44" rx="7" fill="#FFFFFF" stroke="#F5CBBF"/>
+            <text x="94" y="141" text-anchor="middle" font-size="9" font-weight="700" fill="#B83B1D">顺手沉淀核心 5–10 字段</text>
+            <text x="94" y="156" text-anchor="middle" font-size="8.4" fill="#64748B">拒绝先做全公司数仓</text>
+
+            <path d="M174,108 L194,108" stroke="#64748B" stroke-width="1.8"/><polygon points="191,103 199,108 191,113" fill="#64748B"/>
+
+            <!-- Step 2 -->
+            <rect x="200" y="34" width="166" height="148" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+            <text x="283" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">② 迷你本体（学 Palantir）</text>
+            <text x="283" y="84" text-anchor="middle" font-size="9.5" fill="#374151">只建垂直 10–20 对象</text>
+            <text x="283" y="102" text-anchor="middle" font-size="9.5" fill="#374151">如：图纸 / 工序 / SKU / 仓</text>
+            <rect x="214" y="122" width="138" height="44" rx="7" fill="#FFFFFF" stroke="#BFDBFE"/>
+            <text x="283" y="141" text-anchor="middle" font-size="9" font-weight="700" fill="#1D4ED8">绑定标准写回 Actions</text>
+            <text x="283" y="156" text-anchor="middle" font-size="8.4" fill="#64748B">直接发单 / 报价 / 调拨</text>
+
+            <path d="M366,108 L386,108" stroke="#64748B" stroke-width="1.8"/><polygon points="383,103 391,108 383,113" fill="#64748B"/>
+
+            <!-- Step 3 -->
+            <rect x="392" y="34" width="176" height="148" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4"/>
+            <text x="480" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115E59">③ 神经符号内核（学杉数/OD）</text>
+            <text x="480" y="84" text-anchor="middle" font-size="9.5" fill="#374151">大小模型混合路由（控成本）</text>
+            <text x="480" y="102" text-anchor="middle" font-size="9.5" fill="#374151">DeepSeek/通义 + 开源/COPT</text>
+            <rect x="406" y="122" width="148" height="44" rx="7" fill="#FFFFFF" stroke="#99F6E4"/>
+            <text x="480" y="141" text-anchor="middle" font-size="9" font-weight="700" fill="#0F766E">硬约束数学可校验</text>
+            <text x="480" y="156" text-anchor="middle" font-size="8.4" fill="#64748B">垂直毛利率守住 ≥60%</text>
+
+            <path d="M568,108 L588,108" stroke="#64748B" stroke-width="1.8"/><polygon points="585,103 593,108 585,113" fill="#64748B"/>
+
+            <!-- Step 4 -->
+            <rect x="594" y="34" width="146" height="148" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.4"/>
+            <text x="667" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">④ 护栏（学 Taktile）</text>
+            <text x="667" y="84" text-anchor="middle" font-size="9.5" fill="#374151">Shadow Mode 影子回测</text>
+            <text x="667" y="102" text-anchor="middle" font-size="9.5" fill="#374151">真实原因溯源日志</text>
+            <rect x="606" y="122" width="122" height="44" rx="7" fill="#FFFFFF" stroke="#FDE68A"/>
+            <text x="667" y="141" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">Kill Switch 一键熔断</text>
+            <text x="667" y="156" text-anchor="middle" font-size="8.4" fill="#64748B">满足合规与老板安心</text>
+
+            <path d="M740,108 L760,108" stroke="#64748B" stroke-width="1.8"/><polygon points="757,103 765,108 757,113" fill="#64748B"/>
+
+            <!-- Step 5 -->
+            <rect x="766" y="34" width="120" height="148" rx="12" fill="#131820"/>
+            <text x="826" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">⑤ 变现飞轮</text>
+            <text x="826" y="92" text-anchor="middle" font-size="9.3" fill="#5EEAD4">3 天真数据样板</text>
+            <text x="826" y="114" text-anchor="middle" font-size="9.3" fill="#FDE68A">低年费 + RaaS</text>
+            <text x="826" y="136" text-anchor="middle" font-size="9.3" fill="#CBD5E1">结果回流校准</text>
+            <text x="826" y="164" text-anchor="middle" font-size="8.4" fill="#94A3B8">学 Palantir + Pactum</text>
+          </svg>
+        </div>
+
+        <!-- 4 Hybrid Recipes Table -->
+        <h3>4 套“中国土壤 × 美国精华”实战创业配方</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:170px">创业配方</th>
+                <th style="width:155px">借鉴的美国标杆</th>
+                <th style="width:155px">中国现存参照与缝隙</th>
+                <th>本土改良产品形态</th>
+                <th style="width:165px">首发冷启动收费</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>配方 A｜长尾采购与外贸询盘自主议价 Agent</strong></td>
+                <td><strong>Pactum</strong>（长尾谈判 3% 降本）</td>
+                <td>国内尚无独立跑通的自主议价龙头；采购 SaaS 多停留在流程审批</td>
+                <td>基于企微/微信/邮件的自主询价与账期协商 Agent；人设底价与交期权重，自动筛选帕累托最优报价单</td>
+                <td><strong>低底费 + 省钱分成（RaaS）</strong>，先拿 100 笔尾单跑零风险对比</td>
+              </tr>
+              <tr>
+                <td><strong>配方 B｜细分制造非标报价 &amp; 工艺审图 Agent</strong></td>
+                <td><strong>Palantir</strong>（3 天集训+迷你本体）+ <strong>Rogo</strong>（成品交付）</td>
+                <td>黑湖已占通用中小工厂大盘；但在<strong>模具、钣金、非标自动化、化工配方、特种包装</strong>仍有极深垂直缝隙</td>
+                <td>上传 CAD/BOM/工艺卡 → 融合本地历史成本与机床约束 → 秒出带成本明细的 Word/Excel 报价单与交期风险预警</td>
+                <td>1–3 万元/年标准订阅 + 按报价次数/高级图纸解析增购</td>
+              </tr>
+              <tr>
+                <td><strong>配方 C｜寄生 WPS / 企微的中腰部经营决策副驾</strong></td>
+                <td><strong>Aleph</strong>（寄生表格 10× 增长）+ <strong>Taktile</strong>（策略灰度）</td>
+                <td>先胜/元年专攻千亿大集团；帆软/观远重 IT 实施；年营收 3,000 万–5 亿腰部企业仍困在手工 Excel</td>
+                <td>不换 ERP、不重做 BI——直接以 WPS/飞书/钉钉插件同步进销存与财务流水，自动做滚动现金流推演、毛利异动归因与清仓折扣建议</td>
+                <td>9,800–29,800 元/年轻量 SaaS，3 天导入历史表即出经营体检</td>
+              </tr>
+              <tr>
+                <td><strong>配方 D｜招投标评审 &amp; 产业合同高错价决策流</strong></td>
+                <td><strong>Rogo / Hebbia</strong>（多文档矩阵尽调）</td>
+                <td>通用问答满地都是，但缺少对接中国招采规则、资质库、历史废标红线与价格合理性核验的专用流</td>
+                <td>多标书/多合同矩阵交叉比对 → 自动标出废标雷区、隐蔽违约条款与商务报价偏离度 → 直出可签名评审表与原页溯源</td>
+                <td>按项目/标段计费或高客单席位制（主攻工程/医药/设备商与国企招采代理）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive PM Delivery & Commercialization Risk Checklist -->
+        <div class="checklist-card" id="cnPmChecklist">
+          <div class="cl-header">
+            <div>
+              <h3 style="margin:0;font-size:1.01rem">中国 AI 决策创业“防踩坑”自检表（项目经理执行版 · 自动保存）</h3>
+              <p style="margin:2px 0 0;font-size:0.78rem;color:var(--ink-muted)">吸收澜码、百融、第四范式毛利挤压与 2026 私有化复盘教训，开干前逐项过关</p>
+            </div>
+            <div class="cl-bar-wrap">
+              <div class="cl-track"><div class="cl-fill" id="pmFill"></div></div>
+              <span style="font-family:var(--mono);font-size:0.76rem;color:var(--ink);font-weight:700" id="pmPct">0/10</span>
+              <button type="button" class="btn-ghost" id="pmReset" style="padding:3px 9px;font-size:0.72rem">重置</button>
+            </div>
+          </div>
+
+          <div class="cl-phase">一、避开伪需求与澜码/Zenlytic 式出清</div>
+          <label class="cl-item"><input type="checkbox" data-id="p1"/><span>明确回答：若云厂商/企微明天免费内置通用 ChatBI，我的哪层<strong>专有行业上下文与闭环动作</strong>不会被替代？</span></label>
+          <label class="cl-item"><input type="checkbox" data-id="p2"/><span>锁定单一预算池：确认客户能从<strong>直接省钱、降库存、防废标或增成交</strong>里算清 ROI，而不是“帮员工省 1 小时”</span></label>
+
+          <div class="cl-phase">二、守住毛利线与交付周期（反重定制泥潭）</div>
+          <label class="cl-item"><input type="checkbox" data-id="p3"/><span>核算单次决策 Token 与算力成本：设置大小模型路由 + 用量梯度，确保垂直毛利率稳定 <strong>≥60%</strong></span></label>
+          <label class="cl-item"><input type="checkbox" data-id="p4"/><span>把“3–5 天真数据样板间（迷你 Bootcamp）”标准化：PoC 必须设验收硬指标、明确收费或达标转单条款</span></label>
+          <label class="cl-item"><input type="checkbox" data-id="p5"/><span>拒绝接手客户全公司数仓治理：通过轻量前端/表格插件，仅采集支撑单一决策所需的 5–10 个核心字段</span></label>
+
+          <div class="cl-phase">三、人机护栏与合规韧性（反 Zillow / 百融式暴雷）</div>
+          <label class="cl-item"><input type="checkbox" data-id="p6"/><span>上线前先跑 2–4 周 <strong>Shadow Mode（影子模式）</strong>，用历史和实时对照数据向老板证明净增量收益</span></label>
+          <label class="cl-item"><input type="checkbox" data-id="p7"/><span>所有硬约束（底价、产能、合规红线）交由规则/求解器把关，绝不让 LLM 自由发挥算账</span></label>
+          <label class="cl-item"><input type="checkbox" data-id="p8"/><span>内置 <strong>Kill Switch（一键熔断）+ 人工覆写留痕 + 真实归因溯源</strong>，提前兼容金发〔2026〕8 号文与 PIPL 第 24 条</span></label>
+
+          <div class="cl-phase">四、生态与出海前瞻</div>
+          <label class="cl-item"><input type="checkbox" data-id="p9"/><span>预留国产开源模型（DeepSeek/通义）本地镜像切换接口，防止单一 API 涨价或政企私有化阻断</span></label>
+          <label class="cl-item"><input type="checkbox" data-id="p10"/><span>若规划同步出海（东南亚/北美），从 Day 1 做到<strong>数据库、模型端点与研发数据物理隔离</strong>（严守 EO 14117）</span></label>
+        </div>
+      </section>
+
+      <!-- SECTION 8: METHODOLOGY & SOURCES -->
+      <section id="sec-8">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Section 08</span>
+            <h2>数据口径、来源分级与研究边界</h2>
+          </div>
+        </div>
+        <div class="callout c-us">
+          <ul style="margin:0;padding-left:18px;font-size:0.85rem;line-height:1.75">
+            <li><strong>上市财报口径（<code>[A]</code>）：</strong>第四范式（06682.HK）、滴普科技（1384.HK，2025.10.28 港股 18C 上市）、明略科技-W（02718.HK，2025.11.03 上市）、多点数智（02586.HK）、创新奇智（02121.HK）、晶泰科技（02228.HK）、国能日新（301162.SZ）、星环科技（688031.SH）、Palantir 等核心营收、毛利率与损益数据均锚定 2025 全年报及 2026 中报/三季报公开披露。</li>
+            <li><strong>未上市与案例数据（<code>[B]/[C]</code>）：</strong>黑湖科技、杉数科技、帆软、观远数据、数势科技、神策数据、同盾科技、先胜业财、格创东智、影刀 RPA、实在智能、澜码科技以及美国未上市标杆（Rogo、Taktile、Pactum、Optimal Dynamics、Aleph、Nextmv/FICO 并购）的融资、续费率与单案例降本增效指标多来自官方公告、权威媒体及厂商案例披露，进入商业尽调前建议结合一线客户访谈二次验证。</li>
+            <li><strong>百融云创口径提示：</strong>不同媒体对百融云创（06608.HK）2025 全年营收存在 29.2–32.5 亿元口径差异，但受金规〔2025〕9 号文冲击致下半年亏损超 1.2 亿、全年净利骤降至约 7,387 万元（降超 70%）的趋势一致，请以港交所经审计年报原件为准。</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <div><strong>中国 AI 决策厂商深度调研与美国成果借鉴报告</strong> · 调研基准日 2026 年 12 月 21 日 · 离线单页交互版（零外部 CDN，本地自包含）。</div>
+        <div>同目录配套文件：<a href="AI决策分析中美调研报告.html" style="color:var(--cn);font-weight:600">AI决策分析中美调研报告.html</a>（中美均衡对比与双向合规总报告）。</div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="svg-tooltip" id="svgTip"></div>
+
+  <script>
+    // ---------- LISTED CHINA FINANCIALS ----------
+    const CN_LISTED = [
+      { name: "第四范式", code: "06682.HK", track: "平台底座", rev25: 71.35, gm: 34.8, profit25: 0.18, profit26h1: 1.50, color: "#B83B1D", note: "2025 营收 71.35亿 (+35.6%) 首次全年经调整扭亏 (+1,784万)；26Q1-Q3 营收 67.47亿 (+53.3%)；但算力硬件拖累毛利率至 34.8%" },
+      { name: "百融云创*", code: "06608.HK", track: "金融风控", rev25: 30.8, gm: null, profit25: 0.74, profit26h1: null, color: "#B45309", note: "2025 营收报道口径约 29.2–32.5亿；受助贷 9 号文冲击，25H2 单边亏超 1.2亿，全年净利骤降至 ~0.74亿 (-70%~72%)" },
+      { name: "多点数智", code: "02586.HK", track: "零售 OS", rev25: 22.27, gm: 38.2, profit25: 2.00, profit26h1: 1.18, color: "#0F766E", note: "2025 经调整净利 2.0亿 (+582.6%) 首次全年盈利；26H1 经调整净利 1.18亿 (+52.7%)，GenAI 独立创收 3,680万，NDR 112%" },
+      { name: "创新奇智", code: "02121.HK", track: "AI+制造", rev25: 15.13, gm: 35.4, profit25: -0.66, profit26h1: 0.032, color: "#C2410C", note: "2025 制造占 80.9%，毛利连升 6 年至 26H1 的 35.4%；2026H1 经调整净利 +319万，上市后首次半年度扭亏" },
+      { name: "明略科技", code: "02718.HK", track: "营销/Agent", rev25: 14.26, gm: 51.3, profit25: 0.42, profit26h1: -0.59, color: "#1D4ED8", note: "2025.11 上市，25 年毛利率 55.4% / 经调整净利 +4,204万；26H1 毛利 51.34%，加码大模型研发致经调整净亏 -5,930万" },
+      { name: "晶泰科技", code: "02228.HK", track: "AI4S 决策", rev25: 8.03, gm: null, profit25: 2.58, profit26h1: -1.05, color: "#0284C7", note: "2025 营收 +201% / 经调整净利 +2.58亿（港股 AI4S 首盈）；26H1 常规业务 +73.8%，因研发 +66% 经调整亏 1.05亿，现金 86.71亿" },
+      { name: "国能日新", code: "301162.SZ", track: "能源预测", rev25: 7.17, gm: null, profit25: 1.30, profit26h1: null, color: "#0F766E", note: "A 股垂直决策盈利标杆！2025 营收 7.17亿 (+30.5%)，归母净利 1.30亿 (+39.2%，净利率 18.1%)，功率预测续费率 >95%" },
+      { name: "星环科技", code: "688031.SH", track: "数据底座", rev25: 4.48, gm: 47.1, profit25: -2.45, profit26h1: -1.55, color: "#475569", note: "2025 营收 4.48亿 (+20.5%) 归母亏 2.45亿；26Q1-Q3 营收 2.69亿 (+19.6%) 归母亏 1.55亿（同比减亏 27.3%）；26H1 毛利率 47.1%" },
+      { name: "滴普科技", code: "1384.HK", track: "AI OS", rev25: 4.15, gm: 56.5, profit25: -0.275, profit26h1: -0.269, color: "#2563EB", note: "2025.10 港股 18C 上市；26H1 营收 2.84亿 (+115%)、毛利率跃至 56.5%、Deepexi OS 占 79.6%；26Q2 单季盈利约 3,000万" }
+    ];
+
+    // ---------- 31 CHINA VENDORS ACROSS 7 TRACKS ----------
+    const CN_VENDORS = [
+      // 1. PLATFORM
+      { t: "PLATFORM", tl: "1. 综合平台", name: "第四范式 / 范式智能 (06682.HK)", prod: "先知 AIOS + HAMi vGPU 池化 + ModelHub XC + 世界模型/Agent", biz: "央国企私有化大单 + 算力软硬一体；单客千万级", kpi: "2025 营收 71.35亿 (+35.6%) 首次扭亏；26Q1-Q3 67.47亿 (+53.3%)；Agent 业务 5.03亿", risk: "硬件集成拉低毛利率至 34.8%；重交付难以轻量化下沉", ev: "A" },
+      { t: "PLATFORM", tl: "1. 综合平台", name: "滴普科技 (1384.HK)", prod: "FastData 数据融合 + Deepexi OS（FastAGI）企业 AI 操作系统", biz: "数据底座+高毛利 AI 方案（单客数百万级）", kpi: "2025.10 港股 18C 上市；26H1 营收 2.84亿 (+115%)、毛利 56.5%、26Q2 单季转盈 ~3,000万", risk: "累计客户约 283 家，复购率约 33%，仍需拓展腰部复制能力", ev: "A" },
+      { t: "PLATFORM", tl: "1. 综合平台", name: "明略科技-W (02718.HK)", prod: "秒针营销智能 + 门店营运智能 + DeepMiner（Mano/Cito 多智能体）", biz: "项目交付向软件订阅 + 按效果收费演进", kpi: "2025.11 上市，服务 135+ 500 强、7.5万+ 门店；26H1 Agent 收入 1.71亿 (+600%+)", risk: "26H1 研发投入致经调整转亏 -5,930万，新旧业务盈利承压", ev: "A" },
+      { t: "PLATFORM", tl: "1. 综合平台", name: "星环科技 (688031.SH)", prod: "分布式数据底座、向量数据库、大模型运营平台与 AI 决策软件", biz: "软件 License + 配套技术服务（26H1 毛利率 47.1%）", kpi: "2025 营收 4.48亿 (+20.5%)；26Q1-Q3 2.69亿，持续减亏约 27%", risk: "纯基础软件在中国盈利周期极长（2025 仍归母亏 2.45亿）", ev: "A" },
+
+      // 2. OR / APS
+      { t: "OR", tl: "2. 求解器/APS", name: "杉数科技 (Cardinal Operations)", prod: "自研 COPT 9.0 商用求解器 + 擎天平台 + 开源运筹大模型 ORLM", biz: "求解器国产替代授权 + 头部行业运筹优化项目", kpi: "2026 底数亿元 D 轮（国资大基金加持）；南航年省近亿、小米库存周转 -10 天", risk: "复杂行业建模定制仍重，中小客户难以直接自助使用", ev: "A/B" },
+      { t: "OR", tl: "2. 求解器/APS", name: "阿里达摩院 MindOpt", prod: "敏迭求解器（已发布 GPU 版本破亿级变量）+ MindOpt Studio Copilot", biz: "云上求解引擎调用 + 阿里生态与电网/电商赋能", kpi: "GPU 版超大规模 LP 求解提速 2×+；支撑数亿变量广告分配与南网调度", risk: "深度绑定云与阿里生态，独立商业交付团队不如垂直独立厂", ev: "B" },
+      { t: "OR", tl: "2. 求解器/APS", name: "华为云天筹求解器 OptVerse", prod: "自研数学优化求解器 + 盘古预测 + 钢铁/制造 APS 与物流路径", biz: "随华为云与政企信创大盘打包售卖", kpi: "落地钢铁冶炼排产、快递干线路径优化与大规模电力调度", risk: "侧重超大型政企底座，中小客户灵活度与独立服务有限", ev: "A/B" },
+      { t: "OR", tl: "2. 求解器/APS", name: "悠桦林 (Youhualin)", prod: "Deloris（OR + ML/强化学习）供应链计划、APS 排程与机组排班", biz: "行业计划软件许可 + 实施服务（C/C+ 轮亿元级融资）", kpi: "深耕东航/南航机组排班、海尔、中石油、海底捞供应链", risk: "大交通与重制造项目周期长、实施依赖资深运筹顾问", ev: "B" },
+      { t: "OR", tl: "2. 求解器/APS", name: "谷斗科技", prod: "资源智能优化协同平台（Do 语言 + 响应式计算引擎）产供销协同", biz: "基础平台 + 标准业务模型（红杉/顺为多轮融资）", kpi: "落地新能源电池、冶金、化工、医药多级 BOM 柔性排程", risk: "面对美云智数/大厂求解器与杉数的双向竞争", ev: "B" },
+      { t: "OR", tl: "2. 求解器/APS", name: "美云智数（美的孵化）", prod: "源于美的 T+3 供应链与灯塔工厂的产销协同与多工厂排程大脑", biz: "产业级数字化咨询 + 工业软件交付", kpi: "对外复制至汽车零部件、泛家居、电子制造并随链出海", risk: "强产业背景既是信任背书，也可能引发同行竞争对手顾虑", ev: "B" },
+
+      // 3. VERTICAL INDUSTRIAL / ENERGY / AI4S
+      { t: "VERTICAL", tl: "3. 工业/能源/AI4S", name: "黑湖科技 (BlackLake)", prod: "黑湖小工单（轻量 MES）+ 黑湖智造 + 拆单 Agent / 报价 Agent", biz: "标准化低价 SaaS（1.08–1.88万/年）占营收 >70% + Agent 增购", kpi: "2026.04 近 10亿 D 轮估值 >70亿；年增 >60% 全面盈利；服务近 4 万厂", risk: "向大型链主延伸时需平衡轻 SaaS 基因与复杂定制需求", ev: "A/B" },
+      { t: "VERTICAL", tl: "3. 工业/能源/AI4S", name: "创新奇智 (02121.HK)", prod: "AInnoGC 工业大模型（读 CAD/P&ID）+ Ontology + 驾驭工程 + ChatRobot", biz: "AI+制造方案（占营收 81.5%）；软硬结合（毛利 35.4%）", kpi: "2025 营收 15.13亿；26H1 经调整净利 +319万（上市后首半年度扭亏）", risk: "综合毛利率仍处 35% 区间，客户复购金额占比约 50.9%", ev: "A" },
+      { t: "VERTICAL", tl: "3. 工业/能源/AI4S", name: "格创东智（TCL 孵化）", prod: "章鱼智脑 Agentic AI（接 DeepSeek）+ 星智 3.0 显示大模型 + CIM/APS", biz: "泛半导体/电子工业软件 + 海外整厂智能化交付", kpi: "2025 初完成数亿元 C 轮；在东南亚半导体工厂完成 CIM/MES 国产替代", risk: "强依赖泛半导体与重资产产线资本开支周期", ev: "B" },
+      { t: "VERTICAL", tl: "3. 工业/能源/AI4S", name: "国能日新 (301162.SZ)", prod: "新能源功率预测 + 旷冥大模型 + 电力现货 15 分钟交易决策 + VPP 虚拟电厂", biz: "高粘性场站年服务费（续费率 >95%）+ 电力交易软件与聚合运营", kpi: "2025 营收 7.17亿 (+30.5%)、归母净利 1.30亿 (+39.2%)，净利率 18.1%", risk: "高度绑定电力市场化政策节奏与省网现货规则落地速度", ev: "A" },
+      { t: "VERTICAL", tl: "3. 工业/能源/AI4S", name: "晶泰科技 (02228.HK)", prod: "AI4S 多模态大模型 + Multi-Agent 中枢 + 自动化无人湿实验室闭环", biz: "研发管线里程碑/首付款 + AI4S 智慧实验室解决方案", kpi: "2025 营收 8.03亿 (+201%)、经调整净利 2.58亿；现金 86.71亿；每周上万次自动实验", risk: "大额首付款造成年度业绩波动（26H1 研发+66% 致阶段性转亏）", ev: "A" },
+
+      // 4. BI & DATA AGENT
+      { t: "BI", tl: "4. BI/Data Agent", name: "帆软 (FineReport / FineChatBI)", prod: "FineReport/FineBI + FineDataLink + FineChatBI（Text2DSL + 权限治理）", biz: "“永不上市”利润共享；按并发用户+模块授权（数万至百万级）", kpi: "国内 BI 市占长期第一，累计 26,000+ 大中型客户，年营收早已破 13.6亿", risk: "基因偏“报表与看数”，向 L3/L4 自动执行动作跨度较大", ev: "B" },
+      { t: "BI", tl: "4. BI/Data Agent", name: "思迈特 Smartbi", prod: "电子表格深度融合 BI + 白泽 V5 数据智能体（ReAct 反思与多 Agent 审查）", biz: "强合规大客户私有化授权 + 行业模板交付", kpi: "在银行、证券、政务存量 Excel 改造场景占有率领先", risk: "客群高度集中于大金融/政务，采购流程漫长", ev: "B" },
+      { t: "BI", tl: "4. BI/Data Agent", name: "永洪科技 (Yonghong)", prod: "自研高性能敏捷分析引擎 + Yonghong Copilot 嵌入式 AI", biz: "高性能大数据分析平台授权 + 订阅", kpi: "聚焦互联网与大零售海量高并发自助分析场景", risk: "在云原生数仓与云厂商 BI 夹击下差异化需持续强化", ev: "B" },
+      { t: "BI", tl: "4. BI/Data Agent", name: "观远数据 (Guandata)", prod: "2026.06 十周年发布 DecideX AI 原生决策智能平台（决策上下文 + 长链 Agent）", biz: "中大型企业 BI + 决策智能平台订阅与实施", kpi: "服务联合利华、沃尔玛、LVMH、元气森林、安踏等 500 强与新消费", risk: "从“看数”转向“对结果负责的闭环执行”客单验证期仍长", ev: "B" },
+      { t: "BI", tl: "4. BI/Data Agent", name: "数势科技 (DigitForce)", prod: "SwiftMetrics 指标平台 + SwiftAgent 3.0（接 DeepSeek）+ OpenClaw 插件", biz: "软件许可/SaaS + 指标体系梳理交付；首批上线企微 5.0", kpi: "自述数年累计达成数亿营收；服务永辉、山姆、民生银行、中金等", risk: "纯问数环节遭大厂免费产品挤压，须加速插件化与垂直深耕", ev: "B/C" },
+      { t: "BI", tl: "4. BI/Data Agent", name: "北极九章 (DataRC)", prod: "DataSeek 底座 + 纯 B/S 架构安全 Agent（七层离线沙盒 + 可核验智能）", biz: "聚焦高安全要求私有化部署与指标语义建设", kpi: "在金融、医药、制造、零售落地生产级可核验 ChatBI 案例", risk: "强调安全沙盒属于刚需卖点，但市场声量与渠道覆盖相对垂直", ev: "B" },
+      { t: "BI", tl: "4. BI/Data Agent", name: "阿里云瓴羊 / 火山引擎 DataWind", prod: "Quick BI“智能小Q”四大 Agent / 字节千亿级数据飞轮与 AI 分析助手", biz: "绑定云底座、电商生态或企业办公套件打包获客", kpi: "极氪汽车、台州银行（2500+指标）、抖音集团数万员工高频使用", risk: "对独立 BI/ChatBI 初创形成最直接的“免费/低价降维打击”", ev: "A/B" },
+
+      // 5. FINANCE RISK & GLOBALIZATION
+      { t: "FIN", tl: "5. 金融风控/出海", name: "百融云创 (06608.HK)", prod: "MaaS 风控模型 + BaaS 金融云（助贷运营/营销决策）+ 行业大模型", biz: "模型调用费 + BaaS 促成交易服务费", kpi: "25H1 净利 2.01亿，但受 9 号文冲击 25H2 亏超 1.2亿、全年净利骤降 >70%", risk: "【核心警示】业务高度敏感于消金与助贷息费监管政策", ev: "A/B", warn: true },
+      { t: "FIN", tl: "5. 金融风控/出海", name: "同盾科技 (TrustDecision)", prod: "决策智能平台 + 隐私计算“智邦” + 海外反欺诈/信用决策云", biz: "国内聚焦合规风控输出；海外以 TrustDecision 标准化 SaaS 变现", kpi: "新加坡设国际总部，东南亚服务超 300 家数字银行、国有行与电商客户", risk: "国内历史业务架构调整期长；东南亚各国隐私本地化法规趋严", ev: "B" },
+      { t: "FIN", tl: "5. 金融风控/出海", name: "邦盛科技 (Bangsun)", prod: "自研“流立方”逐笔级实时流式风控与反欺诈决策引擎", biz: "持牌银行/支付/证券高并发底层系统授权", kpi: "在持牌金融机构实时交易反欺诈领域市占领先，随大行探索出海", risk: "强依赖银行 IT 采购周期，资本上市节奏受周期影响", ev: "B" },
+      { t: "FIN", tl: "5. 金融风控/出海", name: "冰鉴科技 (IceKredit)", prod: "机器学习 + 另类数据信用评估模型与风控决策引擎", biz: "模型接口调用 + 向东南亚/拉美输出信贷决策引擎", kpi: "国内随助贷/消金周期转型，同步探索新兴市场联合运营", risk: "国内第三方另类数据与个保合规红线持续收紧", ev: "B" },
+
+      // 6. RETAIL / MARKETING / EPM
+      { t: "RETAIL", tl: "6. 零售/营销/EPM", name: "多点数智 (02586.HK)", prod: "Dmall OS 零售操作底座 + AI 智慧补货 + AI 生鲜智能出清 + 门店 Agent", biz: "核心零售 OS 订阅/抽佣 + AI 智能体独立商业化收费", kpi: "2025 营收 22.27亿、经调整净利 2.0亿 (+582.6%)；26H1 GenAI 创收 3,680万；415+ 零售企", risk: "需持续提升非物美系独立第三方零售商收入占比", ev: "A" },
+      { t: "RETAIL", tl: "6. 零售/营销/EPM", name: "数说故事 (DataStory)", prod: "千亿级商业知识图谱 + 洞察/内容/营销/销售/体验多云矩阵 + Agent", biz: "面向头部快消/3C/美妆品牌的年度多云 SaaS 订阅", kpi: "服务 500+ 头部企业（宝洁、伊利、华为、腾讯），曾披露续费率 >100%", risk: "品牌方营销预算随消费宏观波动敏感", ev: "B/C" },
+      { t: "RETAIL", tl: "6. 零售/营销/EPM", name: "神策数据 (Sensors Data)", prod: "2026.06 发布 Sensors AI 1.0，打造“AI Growth Team (L4 增长团队)”", biz: "从大数据软件订阅向“交付工作量与营销结果”演进", kpi: "覆盖互联网、金融、品牌零售多源用户洞察与策略编排闭环", risk: "营销归因与效果付费在多渠道环境下对账难度高", ev: "B" },
+      { t: "RETAIL", tl: "6. 零售/营销/EPM", name: "先胜业财 / 元年科技", prod: "国产 EPM/FP&A：先胜（Data Fabric + DeepSeek + 1+3+N 智能体）；元年（ArkCube 内存多维库 + C1）", biz: "大中型集团全面预算/合并报表/滚动预测，主攻 Oracle Hyperion 国产替代", kpi: "先胜服务近千家大中型集团与 500 强（如上海电气）；元年稳居央国企管理会计龙头", risk: "高度偏向大集团复杂实施，中腰部轻量化 FP&A 仍存明显空白", ev: "B" },
+
+      // 7. RPA -> AGENT
+      { t: "RPA", tl: "7. RPA→Agent", name: "影刀 RPA / 实在智能", prod: "影刀（低代码 PLG + Agent）；实在智能（TARS 垂直大模型 +“你说 PC 做”数字员工）", biz: "影刀 PLG 高复购生态（1 亿美元 C 轮）；实在智能央国企大单（近 2 亿 C 轮）", kpi: "实在智能落地 2,000+ 央国企/500 强并出海东南亚；影刀稳居电商与泛行业 RPA 头部", risk: "RPA 强在“手脚执行”，核心决策大脑仍需与业务系统/模型深度融合", ev: "B" },
+      { t: "RPA", tl: "7. RPA→Agent", name: "澜码科技【死亡警示反例】", prod: "曾主打通用大模型企业级 Agent 平台 / 中间层工具", biz: "依赖早期 VC 融资（2023.08 获 IDG 数千万 A 轮），商业化闭环未跑通", kpi: "2024 下半年–2025 初资金链断裂、大规模裁员欠薪、创始人卖房筹款求并购", risk: "【血泪教训】纯通用 Agent 中间层无专有数据与老客基盘，资本冷却即出局", ev: "B", warn: true }
+    ];
+
+    // ---------- 8 CHINA DEEP CASES ----------
+    const CN_CASES = [
+      {
+        id: "gnrx", group: "PROFIT", style: "c-jade", badge: "A 股盈利教科书 · 能源决策", stat: "净利率 18.1%", statSub: "2025 净利 1.30 亿 (+39%)",
+        title: "解剖 1｜国能日新（301162.SZ）：中国垂直 AI 决策为何能在新能源跑出近 20% 净利率？",
+        hook: "功率预测续费率 >95% + “旷冥”大模型 + 15 分钟电力现货报价优化 [A]",
+        pain: "风电、光伏发电高度“看天吃饭”，预测不准既要被电网考核罚款，又会在电力现货市场卖亏电价。",
+        arch: "底层物理气象数据 + “旷冥”新能源大模型（细化风速/辐照颗粒度）→ 向上延伸“数据仓+预测层+交易优化决策层”，辅助每 15 分钟现货报价与虚拟电厂（VPP）聚合调度。",
+        biz: "以政策刚需（分布式光伏“四可”要求）切入做高续费年服务费基本盘（续费率 >95%），再向电力交易辅助决策与多省 VPP 负荷聚合商延伸第二曲线。",
+        result: "2025 营收 7.17 亿（+30.49%）、归母净利 1.30 亿（+39.18%）、扣非 1.23 亿（+49.58%），并实施每 10 股派 4.5 元现金分红。",
+        vuln: "高度依赖各省电力现货市场化推进节奏与电网考核规则变化。",
+        lesson: "在中国，最赚钱的决策 AI 往往不在光鲜的通用办公，而在“有硬政策/硬罚款兜底、单次决策直接影响真金白银、物理+数据门槛高”的垂直工业与能源缝隙。"
+      },
+      {
+        id: "deepexi", group: "PROFIT", style: "", badge: "港股 18C 样本 · 高毛利爬坡", stat: "毛利率 56.5%", statSub: "26Q2 单季盈利 ~3,000 万",
+        title: "解剖 2｜滴普科技（1384.HK）：如何打破“AI 越做越重”魔咒，把毛利率从 29% 拉到 56.5%？",
+        hook: "2025.10.28 港股上市；26H1 Deepexi OS 暴增 209%、占营收 79.6% [A]",
+        pain: "企业想上大模型但内部多模态数据散乱，纯做数据治理（FastData）客单有限且毛利平平（2022 仅 29.4%）。",
+        arch: "坚持“先治数（FastDataFoil 融合底座），后建智（Deepexi OS / FastAGI）”，避免直接裸接大模型带来的幻觉失控。",
+        biz: "用标准企业 AI 操作系统取代人天外包，把高毛利 AI 方案占比从 2024 年 37.2% 迅速推升至 2026H1 的 79.6%，单客户价值达数百万级。",
+        result: "营收 1.00→1.29→2.43→4.15 亿（2025, +70.8%）→ 26H1 2.84 亿（+115%）；经调整亏损大幅收窄，26Q2 单季已实现盈利约 3,000 万元。",
+        vuln: "累计客户基数（约 283 家）与复购占比（约 33%）仍需继续拓宽，防止大客户集中风险。",
+        lesson: "对比第四范式（34.8% 毛利）与滴普（56.5% 毛利），创业者务必克制“靠卖算力硬件冲流水”的诱惑——软件产品化占比才是资本与盈利的真正护城河。"
+      },
+      {
+        id: "dmall", group: "PROFIT", style: "c-jade", badge: "零售 OS 标杆 · 利润暴增", stat: "经调整 2.0 亿", statSub: "2025 同比 +582.6%",
+        title: "解剖 3｜多点数智（02586.HK）：零售操作底座如何把 AI 智能出清与补货做成独立收费引擎？",
+        hook: "415+ 零售企业、NDR 112%，2026H1 录得 3,680 万 GenAI 独立商业化收入 [A]",
+        pain: "商超生鲜损耗极高、人工凭经验临期打折拍脑袋，同时高频 SKU 人工巡检补货滞后导致缺货丢单。",
+        arch: "以 Dmall OS 掌握门店实时进销存与陈列底数，上层叠加 AI 商品智能体与 AI 门店智能体，自动算时段最优折扣并直接下发促销单/补货任务。",
+        biz: "依托 415 家存量零售底座实现高留存（26H1 NDR 112%），逐步把 GenAI 智能体剥离为独立增值收费项，摆脱“买底座送 AI”困局。",
+        result: "2025 营收 22.27 亿（+19.8%）、经调整净利 2.0 亿（+582.6%）；26H1 经调整净利 1.18 亿（+52.7%）。物美案例：告罄率 <3%、200+ 店 AI 出清年增利润百万级 [C]。",
+        vuln: "需持续扩大非关联方（非物美系）客户收入占比，验证跨国与中小商超的可复制性。",
+        lesson: "先控制业务“操作系统/账本”，再在损耗最痛的临期定价与补货节点上收 AI 增值费，是比从零单卖 AI 算法稳健十倍的路径。"
+      },
+      {
+        id: "ainnovation", group: "PROFIT", style: "", badge: "工业大模型 · 首次半年度扭亏", stat: "+319 万扭亏", statSub: "26H1 经调整首转正",
+        title: "解剖 4｜创新奇智（02121.HK）：中国制造 AI 的“工业本体 + 驾驭工程”演进",
+        hook: "明确吸收美式 Ontology 思路，攻克 CAD/P&ID 读图，毛利率连升 6 年 [A]",
+        pain: "制造企业既有大量 CAD/P&ID 工程图纸，又有复杂 OT 实时设备报警与私域维修知识，通用大模型既看不懂图纸又控不住工业边界。",
+        arch: "“一模一体两翼”：自研 AInnoGC 工业大模型 + 2026 年升级的“Ontology（工业本体）+ Harness Engineering（驾驭工程）+ AI Coding”智能体平台，下沉至 MOM/MES 与 ChatRobot。",
+        biz: "死磕“AI+制造”（占比 81.5%），服务 633 家商业化客户（金额复购率 50.9%），通过提升自研软件比例实现连续 6 年毛利率稳步上行至 35.4%。",
+        result: "2025 营收 15.13 亿（+23.8%）；2026H1 营收 8.29 亿（+18.6%），实现上市后首次半年度经调整净利润转正（+319 万元）。",
+        vuln: "软硬结合的工业项目天然难以拉出纯 SaaS 70% 毛利，现金流管理与回款周期考验极大。",
+        lesson: "创新奇智在 2026 年引入“工业本体 + 驾驭工程”是一个强烈信号：中国头部工业 AI 正在主动学习 Palantir 的本体封装方法，把数天开发压到分钟级。"
+      },
+      {
+        id: "blacklake-fanruan", group: "PROFIT", style: "c-jade", badge: "中国 ToB 盈利双绝", stat: "4万厂 / 2.6万企", statSub: "全面盈利 & 永不上市",
+        title: "解剖 5｜黑湖科技 vs. 帆软：中国软件不靠烧钱融资也能“极致盈利”的两种反常识样本",
+        hook: "黑湖用 1.08 万小工单撬动 70 亿估值；帆软“永不上市”坐拥 2.6 万家企业靠 Text2DSL 护盘 [A/B]",
+        pain: "中国腰部与中小客户不愿为复杂重系统付高额年费，而中大型企业的业务人员又被 IT 报表排期卡死。",
+        arch: "黑湖：轻量化手机扫码 SaaS（小工单）沉淀车间真实工艺与交期 → 2026 叠加拆单 Agent（2-3h→分钟级）与报价 Agent（误差 ±5%）。帆软：在原有 FineBI 指标与行列权限之上构建 Text2DSL 引擎（FineChatBI），强调“AI 先是一项管理工程”。",
+        biz: "黑湖：标准透明低价（1.08–1.88万/年）极速铺 4 万厂、续费 ~90%、全面盈利并拿近 10 亿 D 轮。帆软：零外部融资、利润共享员工共利金，以极高服务密度稳居国内 BI 市占第一。",
+        result: "两家共同反驳了“中国 ToB 赚不到钱”的论调——赚不到钱的不是 ToB，而是脱离现金流盲目堆人做伪大单的项目制外包。",
+        vuln: "黑湖需守住大客户扩展时的组织纯度；帆软需跨越“看数”向 L3/L4 动作闭环演进。",
+        lesson: "创业前务必问自己：我的产品能否像小工单那样 1 万元级极速成交且自带数据沉淀，或者像帆软那样牢牢卡住企业既有权限与指标管理？"
+      },
+      {
+        id: "shanshu-mindopt", group: "HARD", style: "", badge: "硬核求解器 · 国产替代与 GPU 竞赛", stat: "亿级变量 2×+", statSub: "COPT 9.0 vs MindOpt GPU",
+        title: "解剖 6｜杉数科技 vs. 达摩院 MindOpt：中国“软件之芯”的独立路线与云厂算力之争",
+        hook: "独立硬科技拿国资大基金 D 轮；大厂实验室以 GPU 求解器突破算力天花板 [A/B]",
+        pain: "电网出清、航空维修、超大规模流量分配均涉及数千万至亿级约束变量，欧美求解器存在断供风险且 CPU 面临内存爆炸。",
+        arch: "杉数：自研 COPT 9.0 + 擎天平台 + 开源 ORLM（《Operations Research》论文，大模型转数学模型准确率 +10%–25%）。达摩院：推出 MindOpt GPU 版破解亿级变量长尾求解，配 MindOpt Studio Copilot 自然语言建模。",
+        biz: "杉数依靠 100% 国产代码替代与国家绿色发展基金/上海集成电路基金等国资背书，切入南网、南航、小米；MindOpt 作为云端底层引擎服务阿里系与大型算力客户。",
+        result: "南网出清稳定性 1.5×；南航发动机优化年省近亿；MindOpt GPU 将数十小时甚至不可解的亿级广告优化压至半小时内 [B/C]。",
+        vuln: "独立求解器面临大厂云端低价/免费引擎挤压，必须向上绑定深行业数学模型与咨询服务。",
+        lesson: "普通创业者不要从零写求解器，但可以成为“站在 COPT/MindOpt/开源求解器肩膀上，把单一行业约束模板化封装给腰部企业”的应用层赢家。"
+      },
+      {
+        id: "tongdun-getech", group: "HARD", style: "", badge: "出海双路径 · 金融 & 制造", stat: "300+ 海外客", statSub: "东南亚风控 & 泛半导体出海",
+        title: "解剖 7｜同盾科技（TrustDecision）& 格创东智：中国决策 AI 出海的两种实战打法",
+        hook: "境内内卷与强监管倒逼出海：一套做东南亚泛金融 SaaS，一套随中资工厂整厂输出 [B]",
+        pain: "国内金融风控监管收紧、软件客单承压；而东南亚数字银行/电子钱包欺诈激增，中国智造海外建厂急需国产 CIM/APS 系统。",
+        arch: "同盾在新加坡建总部，以 TrustDecision 独立品牌输出云原生、支持本地合规与隐私计算的反欺诈与信用引擎；格创东智依托 TCL 基因，以“章鱼智脑”+ MES/APS 为海外晶圆/面板厂提供整套智能制造底座。",
+        biz: "同盾通过本土化招揽东南亚征信局人才切入 300+ 海外机构；格创东智 2025 初获数亿元 C 轮加码东南亚、中东与欧洲全球化交付。",
+        result: "分别跑通了“纯软件 SaaS 本地化出海”与“跟随中资链主整厂出海”两条被验证的第二曲线。",
+        vuln: "海外多国隐私法（类 GDPR）趋严、本地交付团队管理半径大，切忌低估合规成本。",
+        lesson: "中国决策 AI 创业若具备跨境基因，东南亚数字经济风控与中资出海建厂（东南亚/墨西哥/中东）的供应链排产报价是极佳高毛利蓝海。"
+      },
+      {
+        id: "lanma", group: "WARN", style: "c-warn", badge: "【必读反例】纯 Agent 中间层出局", stat: "裁员欠薪", statSub: "2024H2–2025 初资金断裂",
+        title: "解剖 8｜澜码科技（Lanma）：豪华团队与一线 VC 背书，为何 18 个月内倒在商业化前夜？",
+        hook: "中国企业级 AI Agent 赛道最具警示意义的洗牌样本，与美国 Zenlytic 遥相呼应 [B]",
+        pain: "试图从零打造“通用企业级大模型 Agent 平台/中间层”，连接企业各类软件完成复杂流程自动化。",
+        arch: "纯技术理想主义驱动的通用编排层，缺乏某一细分行业数十年沉淀的私有数据、指标口径与现成付费客户底座。",
+        biz: "2023 年 8 月凭豪华创始履历获 IDG 等数千万 A 轮融资；但进入 2024 下半年后，通用平台难在短期证明确定 ROI、大客户 PoC 转化极慢，叠加上游模型快速进化吃掉中间层能力。",
+        result: "2024 下半年至 2025 初爆发资金链危机、大规模裁员与欠薪社保断缴风波，创始人被迫个人借债卖房善后并寻求并购 [B]。",
+        vuln: "夹在“基础大模型/云巨头免费向下延伸”与“垂直老牌软件商（帆软/影刀/黑湖）向上加 AI”之间的绝命三明治位置。",
+        lesson: "血淋淋的铁律：2026 年之后创业，绝对不要做无行业数据、无付费老客、无单一结果承诺的“通用 Agent 操作系统”！"
+      }
+    ];
+
+    // ---------- 8 US BENCHMARK TRANSFERABILITY CARDS ----------
+    const US_PLAYBOOK = [
+      {
+        tier: "HIGH", cls: "", score: "迁移优先级：★★★★★", sCls: "s-high",
+        title: "1. Pactum × Walmart｜长尾自主谈判 Agent",
+        usFact: "2025.06 获 $5,400 万 C 轮（累计 >$1 亿）；与 64%–68% 长尾供应商签约，平均直接降本 3%，82% 供应商偏好与 AI 谈 [B/C]。",
+        copy: "切入“因人力算不过来而完全放弃的零基线空白盘”；人设硬底线，Agent 做多轮帕累托博弈（用账期/运量换低价）。",
+        dont: "不要直接照搬面向沃尔玛级超大型跨国采购的漫长 ERP 集成开局。",
+        adapt: "在中国落地极配“RaaS 按省钱比例分成”！优先切入中小制造/外贸长尾询价、干线货运议价、供应商账期协商与 B2B 逾期回款协商，完美化解中国老板“不愿买软件”痛点。"
+      },
+      {
+        tier: "HIGH", cls: "", score: "迁移优先级：★★★★★", sCls: "s-high",
+        title: "2. Aleph｜寄生 Excel/Sheets 的 AI-Native FP&A",
+        usFact: "2025.09 完成 Khosla 领投 $2,900 万 B 轮（累计 $4,600 万），A 轮后录得 10 倍增长；靠 150+ 连接器把活数据直接喂进用户熟悉的表格 [B]。",
+        copy: "绝不教育客户放弃最顺手的原生工作界面！让 AI 能力无缝寄生在高频日常载体里做异常标红、方差归因与滚动预测。",
+        dont: "不要照搬对接美国 QuickBooks/NetSuite/Stripe 的纯云端连接器清单。",
+        adapt: "做中国腰部企业（年营收 3,000 万–5 亿）的“WPS / Excel / 飞书多维表 / 企微”寄生业财插件，接金蝶/用友/旺店通/支付宝对公流水，3 天出滚动现金流与毛利体检。"
+      },
+      {
+        tier: "HIGH", cls: "", score: "迁移优先级：★★★★☆", sCls: "s-high",
+        title: "3. Taktile｜把策略权交还业务专家的风控控制平面",
+        usFact: "2026.06 完成高盛领投 $1.1 亿 C 轮（累计 ~$1.85 亿+），客户含 Monzo、Mercury；自动化 ~80% 入网、承保时长降 50%–75% [A/B/C]。",
+        copy: "可视化规则 + ML + Agent 编排画布 + Shadow Mode（影子回测）+ 版本审计日志，让非研发业务专家安全高频改策略。",
+        dont: "切忌把产品做成“助贷流量撮合/增信分润”，会直接撞上中国金规〔2025〕9 号文红线。",
+        adapt: "将其包装为精准适配“金发〔2026〕8 号文”的合规白盒策略控制平面（内建风控委审批流、真实归因与 Kill Switch），服务城商行、持牌消金、电商平台风控与商保核保。"
+      },
+      {
+        tier: "HIGH", cls: "", score: "迁移优先级：★★★★☆", sCls: "s-high",
+        title: "4. Palantir｜Ontology 本体论 + 1–5 天 Bootcamp 卖法",
+        usFact: "2026 Q3 单季营收 $23.13 亿（+96%），美国商业 $9.84 亿史上首超政府，GAAP 净利率 49%；AIP Bootcamp 把 POC 从数月压到 1–5 天 [A]。",
+        copy: "① 用业务对象+关系+回写 Actions 封装 AI 边界（创新奇智 2026 已率先用于工业本体）；② 用“3 天带客户真数据出生产原型”替代无效 PPT 售前。",
+        dont: "初创千万别抄它的“全企业级大本体 + 百人 FDE 驻场军团”，否则毛利和现金流会被拖垮。",
+        adapt: "做“迷你垂直本体”（只抽象单一行业最核心的 10–20 个业务对象），用 3–5 天小额收费样板间迅速打穿信任，把实施周期锁死在 2–4 周内。"
+      },
+      {
+        tier: "MID", cls: "u-adapt", score: "需换预算池：★★★★☆", sCls: "s-mid",
+        title: "5. Rogo｜高错价垂直金融文档决策工作流",
+        usFact: "2026.12 以 $37.5 亿估值融资 $4 亿 E 轮，ARR 破 $1 亿（14 个月 10× 增长），拿下全球 7/8 顶级投行 [A/B]。",
+        copy: "聚焦“高错误代价、多源非结构化文档、交付物直接上会拍板”的场景；直接输出带精确原文引用的成品 Excel/Word/备忘录，而非几段聊天文字。",
+        dont: "中国券商与 PE 机构 IT 预算远薄于华尔街，硬刚国内头部投行极易陷入低价招投标内卷。",
+        adapt: "平移 Rogo 方法论到中国预算更实、痛点更硬的领域：工程/设备招投标废标评审、大宗贸易合同风控、商保理赔核保审查、国资产业并购尽调。"
+      },
+      {
+        tier: "MID", cls: "u-adapt", score: "需补数据入口：★★★☆☆", sCls: "s-mid",
+        title: "6. Optimal Dynamics｜随机不确定性决策引擎（ADP）",
+        usFact: "普林斯顿学术转化，2025 中获 $4,000 万 C 轮，在北美货运低迷周期仍录得 +61% ARR 逆势增长；单英里周收入最高 +14.6% [B/C]。",
+        copy: "在强波动行业（冷链、干线物流、电力交易）用“未来多情景随机仿真”取代上午排好中午作废的静态排程，直接拉升资产毛利。",
+        dont: "不能假设中国中小车队或工厂已有干净的 TMS/ERP 接口可直接 API 对接。",
+        adapt: "采用“黑湖前置轻量工具 + 国产/开源求解器（COPT / MindOpt / HiGHS）”组合：先给调度员发极简小程序收活数据，再叠加随机优化切入冷链/危化物流与多仓调拨。"
+      },
+      {
+        tier: "WARN", cls: "u-warn", score: "终局战略警示", sCls: "s-low",
+        title: "7. FICO 收购 Nextmv & UiPath 收购 Peak AI & OpenAI 收购 Statsig",
+        usFact: "Nextmv（DecisionOps 开发者工具）2026 中被 FICO 收购；Peak AI 2025.03 被 UiPath 收购；Statsig 2025.09 被 OpenAI $11 亿收购 [A/B]。",
+        copy: "验证了“决策算法必须与执行自动化（RPA/API）及监控回放紧密咬合”，单点预测必须闭环化。",
+        dont: "误以为可以在中国复制“先做纯开发者 DecisionOps 工具或纯单点算法组件，再高价卖给大厂”的硅谷剧本。",
+        adapt: "中国缺乏美式高溢价软件并购市场。中国创业者必须把“决策+执行+客户关系”打包成能独立造血的行业产品，而非只做巨头拼图里的一块零件。"
+      },
+      {
+        tier: "WARN", cls: "u-warn", score: "跨太平洋避坑铁律", sCls: "s-low",
+        title: "8. 反面三联警示：Zenlytic ($5M) + Zillow (-$5–9亿) + Wendy's",
+        usFact: "Zenlytic（对话式 BI）2026.11 仅 $5M 卖身；Zillow AI 定价失控亏数亿美元裁员 25%；Wendy's 2024“动态定价”遭抵制被迫撤回 [A/B]。",
+        copy: "把这三起案例和中国的澜码科技、百融云创并列贴在墙上，作为产品立项一票否决红线。",
+        dont: "① 不做通用薄层 ChatBI；② 不让无熔断模型直连高杠杆资金/存货；③ C 端动态定价绝不主打“高峰涨价”。",
+        adapt: "在中国市场做定价决策，优先切 B2B 询盘报价或“临期/闲时智能打折出清”（参考多点×物美生鲜出清），并强制配置硬价格带与人工熔断开关。"
+      }
+    ];
+
+    // ---------- TOOLTIP ----------
+    const tip = document.getElementById("svgTip");
+    function bindTooltips(root) {
+      root.querySelectorAll("[data-tip]").forEach(el => {
+        el.addEventListener("mouseenter", () => {
+          tip.textContent = el.getAttribute("data-tip");
+          tip.classList.add("show");
+        });
+        el.addEventListener("mousemove", e => {
+          tip.style.left = Math.min(window.innerWidth - 150, Math.max(150, e.clientX)) + "px";
+          tip.style.top = e.clientY + "px";
+        });
+        el.addEventListener("mouseleave", () => tip.classList.remove("show"));
+      });
+    }
+
+    // ---------- CHART 1: CHINA LISTED INTERACTIVE ----------
+    function renderListedChart(mode = "rev") {
+      const titleEl = document.getElementById("finChartTitle");
+      const subEl = document.getElementById("finChartSub");
+      const box = document.getElementById("chinaListedChart");
+
+      if (mode === "rev") {
+        titleEl.textContent = "中国 9 家上市 AI 决策厂商：2025 全年营收规模对比（亿元）";
+        subEl.textContent = "按营收规模降序，揭示头部梯队体量跨度（悬停查看 2026 最新增速与盈利实况）";
+        const w = 860, h = 310, padL = 112, padR = 96, rowH = 31, maxV = 75;
+        const usable = w - padL - padR;
+        const grid = [0, 20, 40, 60, 75].map(t => {
+          const x = padL + (t / maxV) * usable;
+          return `<line x1="${x}" y1="10" x2="${x}" y2="${h-24}" stroke="#E4DFD3" stroke-dasharray="3 3"/>
+                  <text x="${x}" y="${h-6}" text-anchor="middle" font-size="9.8" font-family="ui-monospace,monospace" fill="#64748B">${t}亿</text>`;
+        }).join("");
+        const bars = CN_LISTED.map((d, i) => {
+          const y = 14 + i * rowH;
+          const bw = Math.max(8, (d.rev25 / maxV) * usable);
+          return `<g class="bar-hover" data-tip="${d.name} (${d.code} · ${d.track})：${d.note}">
+            <text x="${padL-10}" y="${y+15}" text-anchor="end" font-size="11.5" font-weight="600" fill="#131820">${d.name}</text>
+            <rect x="${padL}" y="${y+3}" width="${bw}" height="18" rx="4" fill="${d.color}"/>
+            <text x="${padL+bw+8}" y="${y+15.5}" font-size="10.8" font-weight="700" font-family="ui-monospace,monospace" fill="#131820">${d.rev25.toFixed(2)}亿</text>
+            <text x="${padL+bw+62}" y="${y+15}" font-size="9.2" fill="#64748B">${d.track}</text>
+          </g>`;
+        }).join("");
+        box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">${grid}${bars}</svg>`;
+      } else if (mode === "gm") {
+        titleEl.textContent = "中国上市 AI 决策厂商：综合毛利率对比（%）";
+        subEl.textContent = "一目了然区分“软件/AI OS 驱动（50%+）”与“硬件/重交付驱动（35% 区间）”（仅列明确披露综合毛利样本）";
+        const gmData = CN_LISTED.filter(d => d.gm !== null).sort((a, b) => b.gm - a.gm);
+        const w = 860, h = 232, padL = 112, padR = 110, rowH = 33, maxV = 65;
+        const usable = w - padL - padR;
+        const line60 = padL + (60 / maxV) * usable;
+        const grid = [0, 20, 40, 60].map(t => {
+          const x = padL + (t / maxV) * usable;
+          return `<line x1="${x}" y1="10" x2="${x}" y2="${h-24}" stroke="${t===60 ? '#0F766E' : '#E4DFD3'}" stroke-dasharray="3 3" stroke-width="${t===60 ? 1.4 : 1}"/>
+                  <text x="${x}" y="${h-6}" text-anchor="middle" font-size="9.8" font-family="ui-monospace,monospace" fill="${t===60 ? '#0F766E' : '#64748B'}">${t}%${t===60 ? ' (行业健康线)' : ''}</text>`;
+        }).join("");
+        const bars = gmData.map((d, i) => {
+          const y = 16 + i * rowH;
+          const bw = (d.gm / maxV) * usable;
+          const barCol = d.gm >= 50 ? "#0F766E" : (d.gm >= 42 ? "#1D4ED8" : "#B83B1D");
+          return `<g class="bar-hover" data-tip="${d.name} (${d.code}) 毛利率 ${d.gm}%：${d.note}">
+            <text x="${padL-10}" y="${y+15}" text-anchor="end" font-size="11.5" font-weight="600" fill="#131820">${d.name}</text>
+            <rect x="${padL}" y="${y+3}" width="${bw}" height="19" rx="4" fill="${barCol}"/>
+            <text x="${padL+bw+8}" y="${y+16}" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="${barCol}">${d.gm}%</text>
+            <text x="${padL+bw+56}" y="${y+15.5}" font-size="9.4" fill="#64748B">${d.track}</text>
+          </g>`;
+        }).join("");
+        box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">${grid}${bars}</svg>`;
+      } else {
+        titleEl.textContent = "中国上市 AI 决策厂商：2025 全年 vs 2026H1 盈利实况（亿元）";
+        subEl.textContent = "深色柱=2025 全年净利/经调整净利；浅色柱=2026 上半年（星环为 26Q1–Q3）；零轴上方为盈利";
+        const w = 860, h = 264, zeroY = 136, maxAbs = 2.8, scale = 96 / maxAbs;
+        const step = (w - 86) / CN_LISTED.length;
+        const grid = [-2.5, -1.5, 0, 1.5, 2.5].map(t => {
+          const y = zeroY - t * scale;
+          return `<line x1="48" y1="${y}" x2="${w-16}" y2="${y}" stroke="${t===0 ? '#131820' : '#E4DFD3'}" stroke-width="${t===0 ? 1.5 : 1}" stroke-dasharray="${t===0 ? '' : '3 3'}"/>
+                  <text x="42" y="${y+4}" text-anchor="end" font-size="9.5" font-family="ui-monospace,monospace" fill="#64748B">${t>0?'+'+t:t}</text>`;
+        }).join("");
+        const bars = CN_LISTED.map((d, i) => {
+          const cx = 92 + i * step;
+          const h1 = Math.abs(d.profit25) * scale;
+          const y1 = d.profit25 >= 0 ? zeroY - h1 : zeroY;
+          const c1 = d.profit25 >= 0 ? "#0F766E" : "#B91C1C";
+          let s = `<g class="bar-hover" data-tip="${d.name}：${d.note}">`;
+          s += `<rect x="${cx-20}" y="${y1}" width="18" height="${Math.max(3,h1)}" rx="3" fill="${c1}"/>`;
+          const t1y = d.profit25 >= 0 ? y1 - 5 : y1 + Math.max(3,h1) + 11;
+          s += `<text x="${cx-11}" y="${t1y}" text-anchor="middle" font-size="8.4" font-weight="700" font-family="ui-monospace,monospace" fill="${c1}">${d.profit25>0?'+':''}${d.profit25.toFixed(2)}</text>`;
+          if (d.profit26h1 !== null) {
+            const h2 = Math.abs(d.profit26h1) * scale;
+            const y2 = d.profit26h1 >= 0 ? zeroY - h2 : zeroY;
+            const c2 = d.profit26h1 >= 0 ? "#1D4ED8" : "#EA580C";
+            s += `<rect x="${cx+2}" y="${y2}" width="18" height="${Math.max(3,h2)}" rx="3" fill="${c2}"/>`;
+          }
+          s += `<text x="${cx}" y="${h-10}" text-anchor="middle" font-size="9.6" font-weight="600" fill="#374151">${d.name}</text></g>`;
+          return s;
+        }).join("");
+        const legend = `<g transform="translate(52,14)" font-size="9.5" fill="#475569">
+          <rect width="10" height="10" rx="2" fill="#0F766E"/><text x="14" y="9">2025 盈利</text>
+          <rect x="82" width="10" height="10" rx="2" fill="#B91C1C"/><text x="96" y="9">2025 亏损</text>
+          <rect x="166" width="10" height="10" rx="2" fill="#1D4ED8"/><text x="180" y="9">26H1 盈利</text>
+          <rect x="250" width="10" height="10" rx="2" fill="#EA580C"/><text x="264" y="9">26H1 亏损</text>
+        </g>`;
+        box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">${grid}${bars}${legend}</svg>`;
+      }
+      bindTooltips(box);
+    }
+
+    document.querySelectorAll("#finToggle button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#finToggle button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderListedChart(btn.dataset.mode);
+      });
+    });
+
+    // ---------- CHART 2: DEEPEXI ----------
+    function renderDeepexiChart() {
+      const data = [
+        { lbl: "2022", rev: 1.00, gm: 29.4 },
+        { lbl: "2023", rev: 1.29, gm: null },
+        { lbl: "2024", rev: 2.43, gm: 51.9 },
+        { lbl: "2025", rev: 4.15, gm: 55.1 },
+        { lbl: "2026H1", rev: 2.84, gm: 56.5 }
+      ];
+      const w = 430, h = 216, base = 178;
+      const revScale = 105 / 5.0, gmScale = 148 / 65;
+      const step = (w - 92) / data.length;
+      const grid = [0, 2, 4].map(t => {
+        const y = base - t * revScale;
+        return `<line x1="36" y1="${y}" x2="${w-38}" y2="${y}" stroke="#E4DFD3" stroke-dasharray="3 3"/>
+                <text x="30" y="${y+4}" text-anchor="end" font-size="9" font-family="ui-monospace,monospace" fill="#64748B">${t}亿</text>`;
+      }).join("");
+      let pts = [];
+      const bars = data.map((d, i) => {
+        const cx = 64 + i * step;
+        const bh = d.rev * revScale;
+        if (d.gm !== null) pts.push({ x: cx, y: base - d.gm * gmScale, gm: d.gm, lbl: d.lbl });
+        return `<g class="bar-hover" data-tip="滴普科技 ${d.lbl}：营收 ${d.rev} 亿元${d.gm ? '｜毛利率 '+d.gm+'%' : ''}">
+          <rect x="${cx-18}" y="${base-bh}" width="36" height="${bh}" rx="4" fill="${i>=3 ? '#1D4ED8' : '#93C5FD'}"/>
+          <text x="${cx}" y="${base-bh-5}" text-anchor="middle" font-size="9" font-weight="700" font-family="ui-monospace,monospace" fill="#1E3A8A">${d.rev}</text>
+          <text x="${cx}" y="${base+15}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#374151">${d.lbl}</text>
+        </g>`;
+      }).join("");
+      const pathD = pts.map((p, idx) => (idx === 0 ? `M${p.x},${p.y}` : `L${p.x},${p.y}`)).join(" ");
+      const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4.2" fill="#0F766E" stroke="#fff" stroke-width="1.4"/>
+        <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0F766E">${p.gm}%</text>`).join("");
+      const legend = `<g transform="translate(38,200)" font-size="9" fill="#475569">
+        <rect width="10" height="8" rx="2" fill="#1D4ED8"/><text x="14" y="8">营收（亿元）</text>
+        <circle cx="102" cy="4" r="3.5" fill="#0F766E"/><text x="110" y="8">毛利率（% 折线）</text>
+      </g>`;
+      const el = document.getElementById("deepexiChart");
+      el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">${grid}${bars}<path d="${pathD}" fill="none" stroke="#0F766E" stroke-width="2.2"/>${dots}${legend}</svg>`;
+      bindTooltips(el);
+    }
+
+    // ---------- CHART 3: MININGLAMP ----------
+    function renderMininglampChart() {
+      const segs = [
+        { lbl: "营销智能（秒针）", v: 3.44, pct: 45.3, growth: "+4.2%", color: "#334155" },
+        { lbl: "营运智能（7.5万+门店）", v: 2.40, pct: 32.0, growth: "稳健基本盘", color: "#B83B1D" },
+        { lbl: "Agentic 智能体服务", v: 1.71, pct: 22.5, growth: "+600%+ / 68% 新客", color: "#0F766E" }
+      ];
+      const w = 430, h = 212;
+      const rows = segs.map((s, i) => {
+        const y = 26 + i * 54;
+        const bw = (s.pct / 50) * 230;
+        return `<g class="bar-hover" data-tip="明略科技 2026H1 · ${s.lbl}：${s.v} 亿元（占 ${s.pct}%），${s.growth}">
+          <text x="12" y="${y}" font-size="10.5" font-weight="700" fill="#131820">${s.lbl}</text>
+          <text x="${w-12}" y="${y}" text-anchor="end" font-size="10" font-weight="700" font-family="ui-monospace,monospace" fill="${s.color}">${s.v}亿 (${s.pct}%)</text>
+          <rect x="12" y="${y+8}" width="${w-24}" height="14" rx="7" fill="#F2EFE7"/>
+          <rect x="12" y="${y+8}" width="${bw}" height="14" rx="7" fill="${s.color}"/>
+          <text x="${12+bw+8}" y="${y+19}" font-size="8.8" font-weight="600" fill="#475569">${s.growth}</text>
+        </g>`;
+      }).join("");
+      const foot = `<rect x="12" y="182" width="${w-24}" height="24" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+        <text x="${w/2}" y="198" text-anchor="middle" font-size="9.4" font-weight="600" fill="#B91C1C">研发阵痛对比：2025 经调整 +4,204 万 → 2026H1 经调整 -5,930 万</text>`;
+      const el = document.getElementById("mininglampChart");
+      el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">${rows}${foot}</svg>`;
+      bindTooltips(el);
+    }
+
+    // ---------- 7-TRACK TABLE ----------
+    let selTrack = "ALL", cnQ = "";
+    function renderCnVendors() {
+      const q = cnQ.trim().toLowerCase();
+      const list = CN_VENDORS.filter(v => {
+        if (selTrack !== "ALL" && v.t !== selTrack) return false;
+        if (q) {
+          const hay = (v.tl + v.name + v.prod + v.biz + v.kpi + v.risk).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById("cnCount").textContent = `显示 ${list.length} / ${CN_VENDORS.length} 组`;
+      const tagMap = { PLATFORM: "tag-cn", OR: "tag-slate", VERTICAL: "tag-jade", BI: "tag-us", FIN: "tag-amber", RETAIL: "tag-jade", RPA: "tag-slate" };
+      document.getElementById("cnVendorTbody").innerHTML = list.length
+        ? list.map(v => {
+            const evCls = v.ev === "A" ? "ev-a" : v.ev === "B" ? "ev-b" : "ev-c";
+            return `<tr class="${v.warn ? 'row-warn' : ''}">
+              <td><span class="tag ${v.warn ? 'tag-danger' : (tagMap[v.t] || 'tag-slate')}">${v.tl}</span></td>
+              <td><strong>${v.name}</strong></td>
+              <td>${v.prod}</td>
+              <td>${v.biz}</td>
+              <td>${v.kpi}</td>
+              <td style="${v.warn ? 'color:#B91C1C;font-weight:600' : ''}">${v.risk}</td>
+              <td><span class="ev ${evCls}">${v.ev}</span></td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="7" style="text-align:center;color:var(--ink-muted);padding:26px">未找到匹配的中国厂商，请尝试其他关键词。</td></tr>`;
+    }
+    document.querySelectorAll("#trackFilters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#trackFilters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selTrack = btn.dataset.track;
+        renderCnVendors();
+      });
+    });
+    document.getElementById("cnSearch").addEventListener("input", e => { cnQ = e.target.value; renderCnVendors(); });
+
+    // ---------- 8 CHINA DEEP CASES ----------
+    let ccFilter = "ALL";
+    const openCn = new Set(["gnrx", "deepexi", "lanma"]);
+    function renderCnCases() {
+      const list = CN_CASES.filter(c => ccFilter === "ALL" || c.group === ccFilter);
+      document.getElementById("cnCaseList").innerHTML = list.map(c => {
+        const isOpen = openCn.has(c.id);
+        const bCls = c.group === "WARN" ? "tag-danger" : (c.group === "PROFIT" ? "tag-jade" : "tag-cn");
+        return `<article class="case-card ${c.style} ${isOpen ? 'open' : ''}" data-id="${c.id}">
+          <button type="button" class="case-summary" aria-expanded="${isOpen}">
+            <div class="case-title-wrap">
+              <div><span class="tag ${bCls}">${c.badge}</span></div>
+              <div class="case-title">${c.title}</div>
+              <div class="case-hook">${c.hook}</div>
+            </div>
+            <div class="case-stat">
+              <div>
+                <div class="case-stat-num">${c.stat}</div>
+                <div class="case-stat-sub">${c.statSub}</div>
+              </div>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </div>
+          </button>
+          <div class="case-body">
+            <div class="case-cols">
+              <div class="case-field"><h5>场景痛点</h5><p>${c.pain}</p></div>
+              <div class="case-field"><h5>产品架构与护城河</h5><p>${c.arch}</p></div>
+              <div class="case-field"><h5>商业化与 GTM</h5><p>${c.biz}</p></div>
+              <div class="case-field"><h5>实证结果</h5><p>${c.result}</p></div>
+              <div class="case-field" style="grid-column:1 / -1"><h5>核心脆弱点</h5><p>${c.vuln}</p></div>
+            </div>
+            <div class="case-lesson"><strong>中国创业者启示：</strong>${c.lesson}</div>
+          </div>
+        </article>`;
+      }).join("");
+      document.querySelectorAll("#cnCaseList .case-summary").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".case-card");
+          const id = card.dataset.id;
+          if (openCn.has(id)) openCn.delete(id); else openCn.add(id);
+          card.classList.toggle("open");
+          btn.setAttribute("aria-expanded", card.classList.contains("open"));
+        });
+      });
+    }
+    document.querySelectorAll("#cnCaseFilters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cnCaseFilters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ccFilter = btn.dataset.cc;
+        renderCnCases();
+      });
+    });
+    document.getElementById("cnExpandAll").addEventListener("click", () => { CN_CASES.forEach(c => openCn.add(c.id)); renderCnCases(); });
+    document.getElementById("cnCollapseAll").addEventListener("click", () => { openCn.clear(); renderCnCases(); });
+
+    // ---------- 8 US BENCHMARK CARDS ----------
+    let usF = "ALL";
+    function renderUsCards() {
+      const list = US_PLAYBOOK.filter(u => usF === "ALL" || u.tier === usF);
+      document.getElementById("usGrid").innerHTML = list.map(u => `
+        <article class="us-card ${u.cls}">
+          <div class="us-card-head">
+            <h4>${u.title}</h4>
+            <span class="us-score ${u.sCls}">${u.score}</span>
+          </div>
+          <div class="us-block"><b>美国验证成果：</b>${u.usFact}</div>
+          <div class="us-tri">
+            <div class="tri-row tri-copy"><strong>可直接借鉴（Copy）：</strong>${u.copy}</div>
+            <div class="tri-row tri-dont"><strong>水土不服暗礁（Don't）：</strong>${u.dont}</div>
+            <div class="tri-row tri-adapt"><strong>中国本土改良（Adapt）：</strong>${u.adapt}</div>
+          </div>
+        </article>`).join("");
+    }
+    document.querySelectorAll("#usFilters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#usFilters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        usF = btn.dataset.us;
+        renderUsCards();
+      });
+    });
+
+    // ---------- PM CHECKLIST ----------
+    const PM_KEY = "cn_ai_decision_pm_checklist_2026";
+    const pmBoxes = document.querySelectorAll("#cnPmChecklist input[type=checkbox]");
+    function updatePM() {
+      const done = Array.from(pmBoxes).filter(c => c.checked).length;
+      document.getElementById("pmFill").style.width = Math.round((done / pmBoxes.length) * 100) + "%";
+      document.getElementById("pmPct").textContent = `${done}/${pmBoxes.length}`;
+    }
+    function loadPM() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PM_KEY) || "{}");
+        pmBoxes.forEach(cb => { cb.checked = !!saved[cb.dataset.id]; cb.closest(".cl-item").classList.toggle("done", cb.checked); });
+      } catch {}
+      updatePM();
+    }
+    pmBoxes.forEach(cb => {
+      cb.addEventListener("change", () => {
+        cb.closest(".cl-item").classList.toggle("done", cb.checked);
+        const st = {};
+        pmBoxes.forEach(x => { if (x.checked) st[x.dataset.id] = true; });
+        try { localStorage.setItem(PM_KEY, JSON.stringify(st)); } catch {}
+        updatePM();
+      });
+    });
+    document.getElementById("pmReset").addEventListener("click", () => {
+      pmBoxes.forEach(cb => { cb.checked = false; cb.closest(".cl-item").classList.remove("done"); });
+      try { localStorage.removeItem(PM_KEY); } catch {}
+      updatePM();
+    });
+
+    // ---------- SCROLLSPY ----------
+    const secs = document.querySelectorAll("main section");
+    const links = document.querySelectorAll("#tocList a");
+    const bar = document.getElementById("readProgress");
+    const pct = document.getElementById("readPct");
+    function onScroll() {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / h) * 100))) : 0;
+      bar.style.width = p + "%";
+      pct.textContent = p + "%";
+      let cur = secs[0]?.id;
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= 130) cur = s.id; });
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // ---------- INIT ----------
+    renderListedChart("rev");
+    renderDeepexiChart();
+    renderMininglampChart();
+    renderCnVendors();
+    renderCnCases();
+    renderUsCards();
+    bindTooltips(document.getElementById("sec-6"));
+    loadPM();
+    onScroll();
+  </script>
+</body>
+</html>
